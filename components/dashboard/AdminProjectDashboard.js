@@ -126,16 +126,16 @@ function AdminProjectDashboard({
         <div className="project-kpi-grid">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div key={i} className="project-kpi-card" style={{ minHeight: 70, animation: 'pulse 1.5s infinite ease-in-out' }}>
-              <div style={{ width: 60, height: 10, background: '#e2e8f0', borderRadius: 4, marginBottom: 8 }} />
-              <div style={{ width: 36, height: 20, background: '#cbd5e1', borderRadius: 4 }} />
+              <div style={{ width: 60, height: 10, background: 'var(--bg-active)', borderRadius: 4, marginBottom: 8 }} />
+              <div style={{ width: 36, height: 20, background: 'var(--border)', borderRadius: 4 }} />
             </div>
           ))}
         </div>
         {/* Table skeleton */}
         <div className="project-dashboard-panel">
-          <div style={{ width: 140, height: 16, background: '#cbd5e1', borderRadius: 4, marginBottom: 16 }} />
+          <div style={{ width: 140, height: 16, background: 'var(--border)', borderRadius: 4, marginBottom: 16 }} />
           {[1, 2, 3].map((i) => (
-            <div key={i} style={{ width: '100%', height: 36, background: '#f1f5f9', borderRadius: 6, marginBottom: 10 }} />
+            <div key={i} style={{ width: '100%', height: 36, background: 'var(--bg-card-nested)', borderRadius: 6, marginBottom: 10 }} />
           ))}
         </div>
       </div>
@@ -144,10 +144,10 @@ function AdminProjectDashboard({
 
   if (error) {
     return (
-      <div style={{ padding: '16px 20px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 12, color: '#991b1b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+      <div style={{ padding: '16px 20px', background: 'var(--danger-light)', border: '1px solid var(--danger-border)', borderRadius: 12, color: 'var(--danger)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div>
           <strong style={{ display: 'block', fontSize: 14, marginBottom: 2 }}>Unable to load Project Management data</strong>
-          <span style={{ fontSize: 12, color: '#b91c1c' }}>{error}</span>
+          <span style={{ fontSize: 12, color: 'var(--danger)' }}>{error}</span>
         </div>
         <button onClick={onRetry} style={{ background: '#2563eb', color: '#fff', border: 'none', borderRadius: 6, padding: '7px 14px', fontWeight: 600, fontSize: 12, cursor: 'pointer' }}>
           Retry
@@ -256,12 +256,12 @@ function AdminProjectDashboard({
           </div>
 
           {projects.length === 0 ? (
-            <div style={{ padding: '28px 16px', textAlign: 'center', background: '#f8fafc', borderRadius: 10, border: '1px dashed #cbd5e1' }}>
-              <div style={{ color: '#94a3b8', display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
+            <div style={{ padding: '28px 16px', textAlign: 'center', background: 'var(--bg-card-nested)', borderRadius: 10, border: '1px dashed var(--border)' }}>
+              <div style={{ color: 'var(--text-light)', display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
                 <TasksIcon size={28} />
               </div>
-              <h4 style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 700, color: '#334155' }}>No projects created</h4>
-              <p style={{ margin: '0 0 12px', fontSize: 12, color: '#64748b' }}>Start by initializing your first organization project.</p>
+              <h4 style={{ margin: '0 0 4px', fontSize: 13, fontWeight: 700, color: 'var(--text-main)' }}>No projects created</h4>
+              <p style={{ margin: '0 0 12px', fontSize: 12, color: 'var(--text-light)' }}>Start by initializing your first organization project.</p>
               {canCreateProject && (
                 <button
                   type="button"
@@ -277,7 +277,7 @@ function AdminProjectDashboard({
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, textAlign: 'left', minWidth: 460 }}>
                 <thead>
-                  <tr style={{ borderBottom: '2px solid #e2e8f0', color: '#64748b', fontSize: 11, textTransform: 'uppercase' }}>
+                  <tr style={{ borderBottom: '2px solid var(--border)', color: 'var(--text-light)', fontSize: 11, textTransform: 'uppercase' }}>
                     <th style={{ padding: '8px 10px' }}>Project</th>
                     <th style={{ padding: '8px 10px' }}>Status</th>
                     <th style={{ padding: '8px 10px' }}>Progress</th>
@@ -290,31 +290,31 @@ function AdminProjectDashboard({
                     const progress = proj.completion_percentage || 0;
                     const statusName = proj.status_detail?.name || proj.status_name || 'In Progress';
                     return (
-                      <tr key={proj.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                        <td style={{ padding: '10px 10px', fontWeight: 600, color: '#0f172a' }}>
-                          <Link href={`/projects/${proj.id}`} style={{ color: '#0f172a', textDecoration: 'none' }}>
+                      <tr key={proj.id} style={{ borderBottom: '1px solid var(--border)' }}>
+                        <td style={{ padding: '10px 10px', fontWeight: 600, color: 'var(--text-main)' }}>
+                          <Link href={`/projects/${proj.id}`} style={{ color: 'var(--text-main)', textDecoration: 'none' }}>
                             {proj.name}
                           </Link>
-                          {proj.code && <span style={{ display: 'block', fontSize: 10, color: '#94a3b8', fontWeight: 400 }}>{proj.code}</span>}
+                          {proj.code && <span style={{ display: 'block', fontSize: 10, color: 'var(--text-light)', fontWeight: 400 }}>{proj.code}</span>}
                         </td>
                         <td style={{ padding: '10px 10px' }}>
-                          <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 7px', borderRadius: 4, background: '#eff6ff', color: '#1d4ed8' }}>
+                          <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 7px', borderRadius: 4, background: 'var(--primary-light)', color: 'var(--primary)' }}>
                             {statusName}
                           </span>
                         </td>
                         <td style={{ padding: '10px 10px', minWidth: 100 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <div style={{ flex: 1, height: 6, background: '#e2e8f0', borderRadius: 3, overflow: 'hidden' }}>
+                            <div style={{ flex: 1, height: 6, background: 'var(--bg-active)', borderRadius: 3, overflow: 'hidden' }}>
                               <div style={{ width: `${progress}%`, height: '100%', background: progress >= 100 ? '#16a34a' : '#2563eb', borderRadius: 3 }} />
                             </div>
-                            <span style={{ fontSize: 11, fontWeight: 600, color: '#475569', minWidth: 26 }}>{progress}%</span>
+                            <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)', minWidth: 26 }}>{progress}%</span>
                           </div>
                         </td>
-                        <td style={{ padding: '10px 10px', fontSize: 11, color: '#475569' }}>
+                        <td style={{ padding: '10px 10px', fontSize: 11, color: 'var(--text-secondary)' }}>
                           {proj.team_lead_detail?.name || proj.project_manager_detail?.name || '—'}
                         </td>
                         <td style={{ padding: '10px 10px', textAlign: 'right' }}>
-                          <Link href={`/projects/${proj.id}/board`} style={{ fontSize: 11, fontWeight: 600, color: '#2563eb', textDecoration: 'none', background: '#eff6ff', padding: '3px 8px', borderRadius: 5 }}>
+                          <Link href={`/projects/${proj.id}/board`} style={{ fontSize: 11, fontWeight: 600, color: 'var(--primary)', textDecoration: 'none', background: 'var(--primary-light)', padding: '3px 8px', borderRadius: 5 }}>
                             Board →
                           </Link>
                         </td>
@@ -358,12 +358,12 @@ function AdminProjectDashboard({
                 </div>
               ) : (
                 tasks.slice(0, 4).map((t) => (
-                  <div key={t.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 10px', background: '#f8fafc', borderRadius: 8, fontSize: 11, border: '1px solid #f1f5f9' }}>
+                  <div key={t.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 10px', background: 'var(--bg-card-nested)', borderRadius: 8, fontSize: 11, border: '1px solid var(--border)' }}>
                     <div style={{ minWidth: 0, flex: 1 }}>
-                      <strong style={{ display: 'block', color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.title}</strong>
-                      <span style={{ color: '#64748b' }}>{t.task_key || 'TASK'} • {t.status_detail?.name || t.status || 'Pending'}</span>
+                      <strong style={{ display: 'block', color: 'var(--text-main)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.title}</strong>
+                      <span style={{ color: 'var(--text-light)' }}>{t.task_key || 'TASK'} • {t.status_detail?.name || t.status || 'Pending'}</span>
                     </div>
-                    <span style={{ fontSize: 10, color: '#94a3b8', marginLeft: 8 }}>Active</span>
+                    <span style={{ fontSize: 10, color: 'var(--text-light)', marginLeft: 8 }}>Active</span>
                   </div>
                 ))
               )}
@@ -393,7 +393,8 @@ function AdminProjectDashboard({
           <div
             className="custom-modal-card project-modal-card"
             style={{
-              background: '#ffffff',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border)',
               borderRadius: 14,
               width: '100%',
               maxWidth: 480,
@@ -409,11 +410,11 @@ function AdminProjectDashboard({
               className="modal-header"
               style={{
                 padding: '12px 16px',
-                borderBottom: '1px solid #e2e8f0',
+                borderBottom: '1px solid var(--border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                background: '#f8fafc',
+                background: 'var(--bg-card-nested)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
@@ -422,9 +423,9 @@ function AdminProjectDashboard({
                     width: 32,
                     height: 32,
                     borderRadius: 8,
-                    background: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#2563eb',
+                    background: 'var(--primary-light)',
+                    border: '1px solid var(--primary-border)',
+                    color: 'var(--primary)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -434,10 +435,10 @@ function AdminProjectDashboard({
                   <TasksIcon size={18} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: '#0f172a' }}>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: 'var(--text-main)' }}>
                     Create Scrum Project
                   </h3>
-                  <span style={{ fontSize: 11, color: '#64748b' }}>
+                  <span style={{ fontSize: 11, color: 'var(--text-light)' }}>
                     Key Preview: <strong>{generateKeyPreview(newProject.name)}</strong>
                   </span>
                 </div>
@@ -451,7 +452,7 @@ function AdminProjectDashboard({
                   cursor: 'pointer',
                   padding: 6,
                   borderRadius: 6,
-                  color: '#64748b',
+                  color: 'var(--text-light)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -471,9 +472,9 @@ function AdminProjectDashboard({
                   <div
                     style={{
                       padding: '8px 12px',
-                      background: '#fef2f2',
-                      border: '1px solid #fecaca',
-                      color: '#dc2626',
+                      background: 'var(--danger-light)',
+                      border: '1px solid var(--danger-border)',
+                      color: 'var(--danger)',
                       borderRadius: 8,
                       fontSize: 12,
                       fontWeight: 500,
@@ -484,7 +485,7 @@ function AdminProjectDashboard({
                 )}
 
                 <div>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>
+                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
                     Project Name *
                   </label>
                   <input
@@ -497,7 +498,9 @@ function AdminProjectDashboard({
                       width: '100%',
                       padding: '7px 10px',
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border)',
+                      background: 'var(--bg-input)',
+                      color: 'var(--text-main)',
                       fontSize: 13,
                       outline: 'none',
                     }}
@@ -506,7 +509,7 @@ function AdminProjectDashboard({
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
                       Project Type
                     </label>
                     <select
@@ -516,9 +519,10 @@ function AdminProjectDashboard({
                         width: '100%',
                         padding: '7px 10px',
                         borderRadius: 6,
-                        border: '1px solid #cbd5e1',
+                        border: '1px solid var(--border)',
                         fontSize: 12,
-                        background: '#ffffff',
+                        background: 'var(--bg-input)',
+                        color: 'var(--text-main)',
                       }}
                     >
                       <option value="Internal">Internal</option>
@@ -527,7 +531,7 @@ function AdminProjectDashboard({
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
                       Priority
                     </label>
                     <select
@@ -537,9 +541,10 @@ function AdminProjectDashboard({
                         width: '100%',
                         padding: '7px 10px',
                         borderRadius: 6,
-                        border: '1px solid #cbd5e1',
+                        border: '1px solid var(--border)',
                         fontSize: 12,
-                        background: '#ffffff',
+                        background: 'var(--bg-input)',
+                        color: 'var(--text-main)',
                       }}
                     >
                       <option value="Low">Low</option>
@@ -551,7 +556,7 @@ function AdminProjectDashboard({
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>
+                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
                     Team Lead
                   </label>
                   <select
@@ -561,9 +566,10 @@ function AdminProjectDashboard({
                       width: '100%',
                       padding: '7px 10px',
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border)',
                       fontSize: 12,
-                      background: '#ffffff',
+                      background: 'var(--bg-input)',
+                      color: 'var(--text-main)',
                     }}
                   >
                     <option value="">Select Team Lead (Optional)...</option>
@@ -577,7 +583,7 @@ function AdminProjectDashboard({
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
                       Start Date
                     </label>
                     <input
@@ -588,13 +594,15 @@ function AdminProjectDashboard({
                         width: '100%',
                         padding: '6px 8px',
                         borderRadius: 6,
-                        border: '1px solid #cbd5e1',
+                        border: '1px solid var(--border)',
+                        background: 'var(--bg-input)',
+                        color: 'var(--text-main)',
                         fontSize: 12,
                       }}
                     />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
                       End Date
                     </label>
                     <input
@@ -605,7 +613,9 @@ function AdminProjectDashboard({
                         width: '100%',
                         padding: '6px 8px',
                         borderRadius: 6,
-                        border: '1px solid #cbd5e1',
+                        border: '1px solid var(--border)',
+                        background: 'var(--bg-input)',
+                        color: 'var(--text-main)',
                         fontSize: 12,
                       }}
                     />
@@ -613,7 +623,7 @@ function AdminProjectDashboard({
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>
+                  <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>
                     Description
                   </label>
                   <textarea
@@ -625,7 +635,9 @@ function AdminProjectDashboard({
                       width: '100%',
                       padding: '7px 10px',
                       borderRadius: 6,
-                      border: '1px solid #cbd5e1',
+                      border: '1px solid var(--border)',
+                      background: 'var(--bg-input)',
+                      color: 'var(--text-main)',
                       fontSize: 12,
                       resize: 'vertical',
                       outline: 'none',
@@ -639,8 +651,8 @@ function AdminProjectDashboard({
                 className="modal-footer"
                 style={{
                   padding: '10px 16px',
-                  borderTop: '1px solid #e2e8f0',
-                  background: '#f8fafc',
+                  borderTop: '1px solid var(--border)',
+                  background: 'var(--bg-card-nested)',
                   display: 'flex',
                   justifyContent: 'flex-end',
                   gap: 8,
@@ -653,9 +665,9 @@ function AdminProjectDashboard({
                   style={{
                     padding: '7px 14px',
                     borderRadius: 6,
-                    border: '1px solid #cbd5e1',
-                    background: '#ffffff',
-                    color: '#475569',
+                    border: '1px solid var(--border)',
+                    background: 'var(--bg-card)',
+                    color: 'var(--text-secondary)',
                     fontSize: 12,
                     fontWeight: 600,
                     cursor: 'pointer',

@@ -336,15 +336,15 @@ export default function ProjectOverviewPage() {
                   justifyContent: 'space-between',
                   gap: 10,
                   paddingBottom: 12,
-                  borderBottom: '1px solid #f1f5f9'
+                  borderBottom: '1px solid var(--border)'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div style={{
                       width: 32,
                       height: 32,
                       borderRadius: 8,
-                      background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-                      border: '1px solid #bfdbfe',
+                      background: 'var(--primary-light)',
+                      border: '1px solid var(--primary-border)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center'
@@ -353,15 +353,15 @@ export default function ProjectOverviewPage() {
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <h3 style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
+                        <h3 style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--text-main)', margin: 0, letterSpacing: '-0.01em' }}>
                           Specification
                         </h3>
                         <span style={{
                           fontSize: 9,
                           fontWeight: 800,
-                          color: '#2563eb',
-                          background: '#eff6ff',
-                          border: '1px solid #bfdbfe',
+                          color: 'var(--primary)',
+                          background: 'var(--primary-light)',
+                          border: '1px solid var(--primary-border)',
                           padding: '1px 6px',
                           borderRadius: 8,
                           textTransform: 'uppercase',
@@ -535,83 +535,83 @@ export default function ProjectOverviewPage() {
           href={`/projects/${projectId}/backlog`}
           className="project-kpi-card"
           style={{
-            background: 'linear-gradient(135deg, #eff6ff 0%, #ffffff 100%)', borderRadius: 14,
-            border: '2px solid #bfdbfe', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.1)', textDecoration: 'none',
+            background: 'var(--primary-light)', borderRadius: 14,
+            border: '2px solid var(--primary-border)', boxShadow: '0 4px 12px rgba(37, 99, 235, 0.1)', textDecoration: 'none',
             display: 'flex', flexDirection: 'column', justifyContent: 'space-between', transition: 'transform 0.15s, boxShadow 0.15s'
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 4 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: '#1d4ed8', lineHeight: 1.2 }}>Product Backlog</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--primary)', lineHeight: 1.2 }}>Product Backlog</span>
             <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 10, background: '#2563eb', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, flexShrink: 0 }}>
               <StoryIcon size={16} color="#ffffff" />
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.2 }}>
               {summary_cards.completed_stories} / {summary_cards.total_stories} Stories
             </div>
-            <div style={{ fontSize: 11, color: '#2563eb', marginTop: 4, fontWeight: 700 }}>Open Product Backlog →</div>
+            <div style={{ fontSize: 11, color: 'var(--primary)', marginTop: 4, fontWeight: 700 }}>Open Product Backlog →</div>
           </div>
         </Link>
 
         {/* Card 2: Tasks Progress */}
-        <div className="project-kpi-card" style={{ background: '#ffffff', borderRadius: 14, border: '1px solid #e2e8f0', boxShadow: '0 2px 6px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div className="project-kpi-card" style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border)', boxShadow: '0 2px 6px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 4 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: '#64748b', lineHeight: 1.2 }}>Project Tasks</span>
-            <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 10, background: '#f0fdf4', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)', lineHeight: 1.2 }}>Project Tasks</span>
+            <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 10, background: 'var(--success-light)', color: 'var(--success)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <TasksIcon size={16} />
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.2 }}>
               {summary_cards.completed_tasks} / {summary_cards.total_tasks}
             </div>
-            <div style={{ fontSize: 11, color: '#64748b', marginTop: 4 }}>Finished Tasks</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>Finished Tasks</div>
           </div>
         </div>
 
         {/* Card 3: My Tasks */}
-        <div className="project-kpi-card" style={{ background: '#ffffff', borderRadius: 14, border: '1px solid #e2e8f0', boxShadow: '0 2px 6px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div className="project-kpi-card" style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border)', boxShadow: '0 2px 6px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 4 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: '#64748b', lineHeight: 1.2 }}>My Assigned Work</span>
-            <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 10, background: '#faf5ff', color: '#9333ea', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)', lineHeight: 1.2 }}>My Assigned Work</span>
+            <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 10, background: 'var(--secondary-light)', color: '#9333ea', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <CheckIcon size={16} />
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.2 }}>
               {summary_cards.my_assigned_tasks}
             </div>
-            <div style={{ fontSize: 11, color: '#64748b', marginTop: 4 }}>Assigned to Me</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>Assigned to Me</div>
           </div>
         </div>
 
         {/* Card 4: Active Sprint */}
-        <div className="project-kpi-card" style={{ background: '#ffffff', borderRadius: 14, border: '1px solid #e2e8f0', boxShadow: '0 2px 6px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div className="project-kpi-card" style={{ background: 'var(--bg-card)', borderRadius: 14, border: '1px solid var(--border)', boxShadow: '0 2px 6px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, gap: 4 }}>
-            <span style={{ fontSize: 13, fontWeight: 600, color: '#64748b', lineHeight: 1.2 }}>Sprint Progress</span>
-            <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 10, background: '#fff7ed', color: '#ea580c', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-muted)', lineHeight: 1.2 }}>Sprint Progress</span>
+            <div style={{ width: 34, height: 34, minWidth: 34, borderRadius: 10, background: 'var(--warning-light)', color: 'var(--warning)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <SprintIcon size={16} />
             </div>
           </div>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+            <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.2 }}>
               {summary_cards.sprint_progress}%
             </div>
-            <div style={{ fontSize: 11, color: '#64748b', marginTop: 4 }}>Sprint Completion Rate</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>Sprint Completion Rate</div>
           </div>
         </div>
       </div>
 
       {/* ── GUIDED QUICK START CTA BANNER FOR NEW PROJECTS ── */}
       {summary_cards.total_stories === 0 && (
-        <div style={{ background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)', border: '1px solid #bfdbfe', borderRadius: 16, padding: '24px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+        <div style={{ background: 'var(--primary-light)', border: '1px solid var(--primary-border)', borderRadius: 16, padding: '24px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
           <div>
-            <h3 style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 800, color: '#1e40af', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <h3 style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 800, color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <Rocket size={20} color="#2563eb" />
               <span>Let's build your Scrum project!</span>
             </h3>
-            <p style={{ margin: 0, fontSize: 14, color: '#334155', maxWidth: 600 }}>
+            <p style={{ margin: 0, fontSize: 14, color: 'var(--text-secondary)', maxWidth: 600 }}>
               Start by building your Product Backlog, breaking work into Epics and User Stories, and planning your first Sprint.
             </p>
           </div>
@@ -620,11 +620,11 @@ export default function ProjectOverviewPage() {
               <PlusCircle size={15} color="#ffffff" />
               <span style={{ color: '#ffffff', fontWeight: 700 }}>Create Backlog</span>
             </Link>
-            <Link href={`/projects/${projectId}/team`} style={{ padding: '9px 16px', background: '#ffffff', color: '#0f172a', border: '1px solid #cbd5e1', borderRadius: 8, textDecoration: 'none', fontSize: 13, fontWeight: 700, flex: 1, textAlign: 'center', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            <Link href={`/projects/${projectId}/team`} style={{ padding: '9px 16px', background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: 8, textDecoration: 'none', fontSize: 13, fontWeight: 700, flex: 1, textAlign: 'center', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
               <UserPlus size={15} color="#2563eb" />
               <span>Invite Team</span>
             </Link>
-            <Link href={`/projects/${projectId}/sprints`} style={{ padding: '9px 16px', background: '#ffffff', color: '#0f172a', border: '1px solid #cbd5e1', borderRadius: 8, textDecoration: 'none', fontSize: 13, fontWeight: 700, flex: 1, textAlign: 'center', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+            <Link href={`/projects/${projectId}/sprints`} style={{ padding: '9px 16px', background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border)', borderRadius: 8, textDecoration: 'none', fontSize: 13, fontWeight: 700, flex: 1, textAlign: 'center', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
               <Play size={15} color="#16a34a" />
               <span>Create Sprint</span>
             </Link>

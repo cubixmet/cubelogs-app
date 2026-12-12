@@ -6,6 +6,7 @@ import VerifierModal from './attendance/VerifierModal';
 import PhotoViewerModal from './attendance/PhotoViewerModal';
 import { useApp } from '@/context/AppContext';
 import { API_BASE_URL, apiFetch } from '@/lib/api';
+import { calculateDistanceInMeters, getAccurateCoordinates } from '@/lib/geolocation';
 import AttendanceCalendar from './attendance/AttendanceCalendar';
 import { 
   ClockIcon, 
@@ -37,6 +38,8 @@ function AttendanceContent() {
   const router = useRouter();
   const { showAlert } = useApp();
   const [officeLocations, setOfficeLocations] = useState([]);
+  const [locationsLoading, setLocationsLoading] = useState(true);
+  const [locationsError, setLocationsError] = useState('');
 
   // Local state for attendance data
   const [currentUser, setCurrentUser] = useState(null);
@@ -121,11 +124,9 @@ function AttendanceContent() {
     setVerifierError('');
 
     try {
-      const d = new Date();
-      const localToday = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       const responseLog = await apiFetch('/attendance/clock-in/', {
         method: 'POST',
-        body: JSON.stringify({ employeeId: parseInt(employeeId), date: localToday, verificationData }),
+        body: JSON.stringify({ employeeId: parseInt(employeeId), verificationData }),
       });
 
       setAttendanceLogs(prev => [
@@ -214,6 +215,20 @@ function AttendanceContent() {
   const primaryPremises = officeLocations.find(loc => loc.isPrimary) || officeLocations[0] || null;
   const officePremises = primaryPremises ? { lat: primaryPremises.lat, lon: primaryPremises.lon } : null;
 
+  const loadOfficeLocations = async () => {
+    setLocationsLoading(true);
+    setLocationsError('');
+    try {
+      const locsData = await apiFetch('/locations/');
+      const locsList = unpackList(locsData);
+      setOfficeLocations(locsList.map(loc => ({ ...loc, id: String(loc.id) })));
+    } catch (err) {
+      setLocationsError(err?.message || 'Failed to load office locations. Please retry before clocking in.');
+    } finally {
+      setLocationsLoading(false);
+    }
+  };
+
   // Sync session & cached data on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -230,18 +245,16 @@ function AttendanceContent() {
 
     const loadDependencies = async () => {
       try {
-        const [locsData, empsData, schedsData, tmplsData] = await Promise.all([
-          apiFetch('/locations/').catch(() => []),
+        const [, empsData, schedsData, tmplsData] = await Promise.all([
+          loadOfficeLocations(),
           apiFetch('/employees/').catch(() => []),
           apiFetch('/schedules/').catch(() => []),
           apiFetch('/roles/').catch(() => [])
         ]);
-        const locsList = unpackList(locsData);
         const empsList = unpackList(empsData);
         const schedsList = unpackList(schedsData);
         const tmplsList = unpackList(tmplsData);
 
-        setOfficeLocations(locsList.map(loc => ({ ...loc, id: String(loc.id) })));
         setCachedEmployees(empsList.map(emp => ({ ...emp, id: String(emp.id) })));
         setSchedules(schedsList.map(sched => ({ ...sched, id: String(sched.id) })));
         setRoleTemplates(tmplsList.map(t => ({ ...t, id: String(t.id) })));
@@ -449,64 +462,16 @@ function AttendanceContent() {
     return localISOTime;
   };
 
-  // Haversine distance calculator
-  const getDistanceInMeters = (lat1, lon1, lat2, lon2) => {
-    const R = 6371000; // Earth radius in meters
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = 
-      Math.sin(dLat/2) * Math.sin(dLat/2) +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-      Math.sin(dLon/2) * Math.sin(dLon/2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    return R * c;
-  };
+  // Haversine distance calculator (reuses shared utility)
+  const getDistanceInMeters = calculateDistanceInMeters;
 
-  const getCoordinates = (timeoutMs = 10000) => {
-    return new Promise((resolve, reject) => {
-      if (!navigator.geolocation) {
-        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-          resolve({
-            coords: {
-              latitude: officePremises?.lat || 11.1143,
-              longitude: officePremises?.lon || 76.2274,
-              accuracy: 10,
-            }
-          });
-          return;
-        }
-        const error = new Error('Geolocation is not supported by your browser.');
-        error.code = 0;
-        reject(error);
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        resolve,
-        (err) => {
-          console.warn('High accuracy geolocation failed, trying fallback with low accuracy...', err);
-          navigator.geolocation.getCurrentPosition(
-            resolve,
-            (fallbackErr) => {
-              if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-                console.warn('Localhost detected: resolving with mock coordinates matching office premises.');
-                resolve({
-                  coords: {
-                    latitude: officePremises?.lat || 11.1143,
-                    longitude: officePremises?.lon || 76.2274,
-                    accuracy: 10,
-                  }
-                });
-              } else {
-                reject(fallbackErr);
-              }
-            },
-            { enableHighAccuracy: false, timeout: timeoutMs, maximumAge: 15000 }
-          );
-        },
-        { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 15000 }
-      );
+  // Real browser GPS coordinate fetcher with accuracy check (reuses shared utility, no localhost bypass)
+  const getCoordinates = (timeoutMs = 10000) =>
+    getAccurateCoordinates({
+      timeoutMs,
+      desiredAccuracyMeters: 50,
+      maxAcceptableAccuracyMeters: 150,
     });
-  };
 
   const fetchAndVerifyLocation = () => {
     return new Promise((resolve, reject) => {
@@ -656,13 +621,11 @@ function AttendanceContent() {
         throw new Error('Could not capture photo. Ensure live camera is active or upload a photo file.');
       }
 
-      // DO NOT fetch location again. Use existing cached verifierLocation or fallback metadata.
+      // DO NOT fetch location again. Use existing cached verifierLocation or empty coords (server classifies fallback).
       const coords = verifierLocation ? {
         lat: verifierLocation.lat,
         lon: verifierLocation.lon,
-        distance: verifierDistance,
-        locationName: closestLocation?.name || 'Camera Fallback'
-      } : { lat: 0, lon: 0, distance: 9999, locationName: 'Camera Fallback' };
+      } : {};
 
       const result = await localClockIn(currentUser.id, {
         photo,
@@ -697,6 +660,12 @@ function AttendanceContent() {
 
   // Clock Actions
   async function handleClockIn() {
+    if (locationsLoading) return;
+    if (locationsError) {
+      setErrorMsg(locationsError);
+      return;
+    }
+
     clockInCancelledRef.current = false;
     setShowVerifierModal(true);
     setVerifierStep('checking');
@@ -718,7 +687,7 @@ function AttendanceContent() {
       return;
     }
 
-    getCoordinates(8000).then(
+    getCoordinates(10000).then(
       (position) => {
         if (clockInCancelledRef.current) return;
         const lat = position.coords.latitude;
@@ -748,12 +717,12 @@ function AttendanceContent() {
             // Valid Location -> Clock In automatically (NO camera, NO photo required)
             localClockIn(currentUser.id, {
               photo: null,
-              coords: { lat, lon, distance: minDistance, locationName: closestLocObj?.name || 'Office' }
+              coords: { lat, lon }
             }).then(result => {
               if (result.success) {
                 setVerifierStep('success');
               } else {
-                triggerCameraFallback('Location verification failed. Camera photo fallback active.');
+                triggerCameraFallback(result.error || 'Location verification failed. Camera photo fallback active.');
               }
             });
           } else {
@@ -765,12 +734,12 @@ function AttendanceContent() {
           // Organization has no office locations -> Direct/Remote clock in without photo
           localClockIn(currentUser.id, {
             photo: null,
-            coords: { lat, lon, distance: 0, locationName: 'Remote/Direct' }
+            coords: { lat, lon }
           }).then(result => {
             if (result.success) {
               setVerifierStep('success');
             } else {
-              triggerCameraFallback('Direct clock in failed. Camera photo fallback active.');
+              triggerCameraFallback(result.error || 'Direct clock in failed. Camera photo fallback active.');
             }
           });
         }
@@ -778,7 +747,9 @@ function AttendanceContent() {
       (err) => {
         if (clockInCancelledRef.current) return;
         let msg = 'Location unavailable. Live photo verification required.';
-        if (err.code === 1) {
+        if (err.code === 'LOW_ACCURACY' && err.message) {
+          msg = err.message;
+        } else if (err.code === 1) {
           msg = 'Location permission denied. Live photo verification required.';
         } else if (err.code === 2) {
           msg = 'GPS or positioning is disabled on your device. Live photo verification required.';
@@ -842,10 +813,11 @@ function AttendanceContent() {
   // Filter lists for active user
   const myLogs = attendanceLogs.filter(l => l.employeeId === currentUser.id);
 
-  // 30-day sequential calendar generator
-  const get30DayCalendar = () => {
+  // Dynamic month calendar generator (renders actual 28/29/30/31 days in selected month)
+  const getMonthCalendarDays = () => {
+    const daysInMonth = new Date(selectedYear, selectedMonth + 1, 0).getDate();
     const days = [];
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < daysInMonth; i++) {
       const dayNum = i + 1;
       const dateObj = new Date(selectedYear, selectedMonth, dayNum);
       const yearStr = dateObj.getFullYear();
@@ -951,13 +923,37 @@ function AttendanceContent() {
 
             <div className="actions-button-grid">
               {!activeLog ? (
-                <button 
-                  className="btn btn-primary btn-lg" 
-                  onClick={handleClockIn}
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
-                >
-                  Clock In
-                </button>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
+                  {locationsError && (
+                    <div className="alert-box alert-box-danger" style={{ padding: '10px 12px', fontSize: '0.8rem', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                      <span>{locationsError}</span>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={loadOfficeLocations}
+                        style={{ padding: '4px 10px', fontSize: '0.75rem', whiteSpace: 'nowrap' }}
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
+                  <button
+                    className="btn btn-primary btn-lg"
+                    onClick={handleClockIn}
+                    disabled={locationsLoading || Boolean(locationsError)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
+                      width: '100%',
+                      opacity: (locationsLoading || locationsError) ? 0.65 : 1,
+                      cursor: (locationsLoading || locationsError) ? 'not-allowed' : 'pointer'
+                    }}
+                  >
+                    {locationsLoading ? 'Loading Locations...' : 'Clock In'}
+                  </button>
+                </div>
               ) : (() => {
                 const minMins = (attendanceConfig?.minimum_session_minutes != null) ? attendanceConfig.minimum_session_minutes : (activeLog?.minimum_session_minutes != null ? activeLog.minimum_session_minutes : 5);
                 const minSecs = minMins * 60;
@@ -1068,13 +1064,13 @@ function AttendanceContent() {
                     scrollbarWidth: 'thin'
                   }}>
                     <table className="data-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0 }}>
-                      <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc' }}>
+                      <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)' }}>
                         <tr>
-                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Employee Name</th>
-                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Designation</th>
-                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Shift Status</th>
-                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Active Session Duration</th>
-                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Override Log Actions</th>
+                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Employee Name</th>
+                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Designation</th>
+                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Shift Status</th>
+                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Active Session Duration</th>
+                          <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Override Log Actions</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1371,77 +1367,79 @@ function AttendanceContent() {
                 </div>
 
                 {/* Horizontal Scroll Grid Table */}
-                <div className="monthly-table-wrapper">
-                  <table className="data-table monthly-grid-table">
-                    <thead>
-                      <tr>
-                        <th className="sticky-col">Employee</th>
-                        {get30DayCalendar().map(day => (
-                          <th key={day.dayNum} className="monthly-cell">
-                            <div className="day-num-label" style={{ fontSize: '0.8rem', fontWeight: '800' }}>Day {day.dayNum}</div>
-                            <div className="day-weekday-label" style={{ fontSize: '0.65rem', fontWeight: '500', opacity: 0.7, textTransform: 'none' }}>{day.weekday}</div>
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {filteredEmployeesForGrid.length === 0 ? (
-                        <tr>
-                          <td colSpan={31} className="no-data-text" style={{ padding: '40px 0', textAlign: 'center' }}>
-                            No employees matched the filters.
-                          </td>
-                        </tr>
-                      ) : (
-                        filteredEmployeesForGrid.map(emp => {
-                          const calendarDays = get30DayCalendar();
-                          return (
-                            <tr key={emp.id}>
-                              <td className="sticky-col">
-                                <button
-                                  type="button"
-                                  className="link-btn-name"
-                                  onClick={() => router.push(`/admin/employees/profile?id=${emp.id}`)}
-                                  style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '4px 0', textAlign: 'left', width: '100%' }}
-                                >
-                                  <strong className="emp-grid-name">{emp.name}</strong>
-                                  <span className="badge badge-info emp-grid-badge" style={{ fontSize: '0.65rem', width: 'fit-content' }}>
-                                    {emp.designation}
-                                  </span>
-                                </button>
+                {(() => {
+                  const calendarDays = getMonthCalendarDays();
+                  return (
+                    <div className="monthly-table-wrapper">
+                      <table className="data-table monthly-grid-table">
+                        <thead>
+                          <tr>
+                            <th className="sticky-col">Employee</th>
+                            {calendarDays.map(day => (
+                              <th key={day.dayNum} className="monthly-cell">
+                                <div className="day-num-label" style={{ fontSize: '0.8rem', fontWeight: '800' }}>Day {day.dayNum}</div>
+                                <div className="day-weekday-label" style={{ fontSize: '0.65rem', fontWeight: '500', opacity: 0.7, textTransform: 'none' }}>{day.weekday}</div>
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {filteredEmployeesForGrid.length === 0 ? (
+                            <tr>
+                              <td colSpan={calendarDays.length + 1} className="no-data-text" style={{ padding: '40px 0', textAlign: 'center' }}>
+                                No employees matched the filters.
                               </td>
-                              {calendarDays.map(day => {
-                                const dayLogs = attendanceLogs.filter(
-                                  l => l.employeeId === emp.id && l.date === day.dateKey
-                                );
-                                
-                                return (
-                                  <td key={day.dayNum} className="monthly-cell" onClick={() => router.push(`/admin/employees/profile?id=${emp.id}`)}>
-                                    {dayLogs.length === 0 ? (
-                                      <span className="absent-cell">—</span>
-                                    ) : (
-                                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                                        {dayLogs.map(log => (
-                                          <div key={log.id} className="time-badge">
-                                            <span className="time-in">↓ {formatClockTime(log.clockIn)}</span>
-                                            {log.clockOut ? (
-                                              <span className="time-out">↑ {formatClockTime(log.clockOut)}</span>
-                                            ) : (
-                                              <span className="time-out-active">Active</span>
-                                            )}
-                                          </div>
-                                        ))}
-                                      </div>
-                                    )}
-                                  </td>
-                                );
-                              })}
                             </tr>
-                          );
-                        })
-                      )}
-                    </tbody>
-                  </table>
-                </div>
+                          ) : (
+                            filteredEmployeesForGrid.map(emp => (
+                              <tr key={emp.id}>
+                                <td className="sticky-col">
+                                  <button
+                                    type="button"
+                                    className="link-btn-name"
+                                    onClick={() => router.push(`/admin/employees/profile?id=${emp.id}`)}
+                                    style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '4px 0', textAlign: 'left', width: '100%' }}
+                                  >
+                                    <strong className="emp-grid-name">{emp.name}</strong>
+                                    <span className="badge badge-info emp-grid-badge" style={{ fontSize: '0.65rem', width: 'fit-content' }}>
+                                      {emp.designation}
+                                    </span>
+                                  </button>
+                                </td>
+                                {calendarDays.map(day => {
+                                  const dayLogs = attendanceLogs.filter(
+                                    l => l.employeeId === emp.id && l.date === day.dateKey
+                                  );
+                                  
+                                  return (
+                                    <td key={day.dayNum} className="monthly-cell" onClick={() => router.push(`/admin/employees/profile?id=${emp.id}`)}>
+                                      {dayLogs.length === 0 ? (
+                                        <span className="absent-cell">—</span>
+                                      ) : (
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                          {dayLogs.map(log => (
+                                            <div key={log.id} className="time-badge">
+                                              <span className="time-in">↓ {formatClockTime(log.clockIn)}</span>
+                                              {log.clockOut ? (
+                                                <span className="time-out">↑ {formatClockTime(log.clockOut)}</span>
+                                              ) : (
+                                                <span className="time-out-active">Active</span>
+                                              )}
+                                            </div>
+                                          ))}
+                                        </div>
+                                      )}
+                                    </td>
+                                  );
+                                })}
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                })()}
 
                 {/* Geofence Premises Coordinates Settings */}
                 <div className="panel admin-panel" style={{ marginTop: '56px' }}>
@@ -1616,8 +1614,12 @@ function AttendanceContent() {
                           myLogs.filter(log => !myAttendanceSearchQuery || log.date.includes(myAttendanceSearchQuery)).map(log => {
                             let durationText = '—';
                             if (log.clockOut) {
-                              const sec = typeof log.totalDuration === 'number' && !isNaN(log.totalDuration) && log.totalDuration > 0
-                                ? log.totalDuration
+                              const parsedDurationSecs =
+                                log.totalDuration !== undefined && log.totalDuration !== null && log.totalDuration !== ''
+                                  ? Number(log.totalDuration)
+                                  : NaN;
+                              const sec = !Number.isNaN(parsedDurationSecs) && parsedDurationSecs > 0
+                                ? parsedDurationSecs
                                 : (new Date(log.clockOut) - new Date(log.clockIn)) / 1000;
                               if (!isNaN(sec) && sec > 0) {
                                 const h = Math.floor(sec / 3600);

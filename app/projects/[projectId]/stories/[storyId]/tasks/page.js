@@ -440,7 +440,7 @@ export default function StoryTasksPage({ params }) {
                   />
                 </div>
                 <div className="form-group">
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#334155', marginBottom: 4 }}>Task Description</label>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>Task Description</label>
                   <TiptapEditor
                     preset="standard"
                     targetType="task"
@@ -592,7 +592,7 @@ export default function StoryTasksPage({ params }) {
           }
           .title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
           .title-row h2 { margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--text-primary, #0f172a); }
-          .dept-chip { font-size: 0.72rem; padding: 2px 8px; background: #dbeafe; color: #1e40af; border-radius: 4px; font-weight: 500; }
+          .dept-chip { font-size: 0.72rem; padding: 2px 8px; background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); border-radius: 4px; font-weight: 500; }
           .story-desc { color: var(--text-secondary, #64748b); font-size: 0.88rem; margin: 0; }
           .header-actions { display: flex; gap: 10px; flex-shrink: 0; }
 
@@ -629,7 +629,7 @@ export default function StoryTasksPage({ params }) {
             background: var(--card-bg, white);
             color: var(--text-primary, #0f172a);
           }
-          .status-tabs { display: flex; gap: 6px; background: rgba(0,0,0,0.05); padding: 4px; border-radius: 8px; }
+          .status-tabs { display: flex; gap: 6px; background: var(--bg-card-nested); border: 1px solid var(--border); padding: 4px; border-radius: 8px; }
           .tab-btn { border: none; background: transparent; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; color: var(--text-secondary, #64748b); }
           .tab-btn.active { background: var(--card-bg, white); color: var(--text-primary, #0f172a); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
 
@@ -667,7 +667,7 @@ export default function StoryTasksPage({ params }) {
 
           .action-row { display: flex; gap: 6px; }
           .icon-btn { background: none; border: none; cursor: pointer; font-size: 0.9rem; padding: 4px; border-radius: 4px; }
-          .delete-btn:hover { background: #fee2e2; }
+          .delete-btn:hover { background: var(--danger-light); }
           .empty-tasks { padding: 40px; text-align: center; color: var(--text-secondary, #64748b); }
 
           /* Buttons & Modal */
@@ -677,7 +677,7 @@ export default function StoryTasksPage({ params }) {
           .btn-secondary { background: var(--border, #e2e8f0); color: var(--text-primary, #0f172a); }
 
           .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
-          .modal-content { background: var(--card-bg, white); border-radius: 14px; padding: 28px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+          .modal-content { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); border-radius: 14px; padding: 28px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
           .modal-wide { max-width: 620px; }
           .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
           .modal-header h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
@@ -687,7 +687,7 @@ export default function StoryTasksPage({ params }) {
           .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid var(--border, #cbd5e1); border-radius: 7px; font-size: 0.9rem; background: var(--input-bg, white); color: var(--text-primary, #0f172a); box-sizing: border-box; }
           .form-row { display: flex; gap: 12px; align-items: flex-start; }
           .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-          .error-banner { background: #fee2e2; color: #ef4444; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.85rem; }
+          .error-banner { background: var(--danger-light); color: var(--danger); border: 1px solid var(--danger-border); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.85rem; }
 
           .members-modal-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; max-height: 180px; overflow-y: auto; }
           .member-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--table-bg, #f8fafc); border-radius: 6px; font-size: 0.85rem; }

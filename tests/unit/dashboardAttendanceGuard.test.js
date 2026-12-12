@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, waitFor } from '@testing-library/react';
+import { render, waitFor, screen } from '@testing-library/react';
 import Dashboard from '../../app/dashboard/page.js';
 import { projectService } from '../../lib/services/projectService';
 
@@ -215,6 +215,70 @@ describe('Dashboard Attendance Guard & Entitlement Regression Tests', () => {
       expect(projectService.getEmployeeAssignments).toHaveBeenCalledWith('152');
       expect(projectService.getProjects).toHaveBeenCalled();
       expect(projectService.getProjectStatuses).toHaveBeenCalled();
+    });
+  });
+
+  test('6. Clock In button is disabled while locations are loading and when /locations/ fails', async () => {
+    let resolveLocs;
+    mockApiFetch.mockImplementation((path) => {
+      if (path.includes('/locations/')) {
+        return new Promise((res) => { resolveLocs = res; });
+      }
+      if (path.includes('/attendance/daily-summary/')) {
+        return Promise.resolve([]);
+      }
+      if (path.includes('/attendance/')) {
+        return Promise.resolve([]);
+      }
+      return Promise.resolve([]);
+    });
+
+    mockAppContext = {
+      currentUser: {
+        id: '10',
+        employeeId: '10',
+        name: 'Staff User',
+        isSuperAdmin: false,
+        permissions: ['attendance:staff', 'dashboard:view'],
+        is_attendance_enabled: true,
+        is_project_enabled: false,
+        subscription: {
+          subscriptionStatus: 'Active',
+          is_attendance_enabled: true,
+          is_project_enabled: false,
+        },
+      },
+      authStatus: 'authenticated',
+      permissionsRegistry: null,
+    };
+
+    const { unmount } = render(<Dashboard />);
+
+    await waitFor(() => {
+      const loadingBtn = screen.getByRole('button', { name: /Loading Locations/i });
+      expect(loadingBtn.disabled).toBe(true);
+    });
+
+    resolveLocs([{ id: 1, name: 'Main Office', lat: 11.11, lon: 76.22, radius: 100 }]);
+    await waitFor(() => {
+      const clockInBtn = screen.getByRole('button', { name: /^Clock In$/i });
+      expect(clockInBtn.disabled).toBe(false);
+    });
+    unmount();
+
+    // Error state on /locations/ failure disables Clock In and displays error
+    mockApiFetch.mockImplementation((path) => {
+      if (path.includes('/locations/')) {
+        return Promise.reject(new Error('Network timeout loading locations'));
+      }
+      return Promise.resolve([]);
+    });
+
+    render(<Dashboard />);
+    await waitFor(() => {
+      expect(screen.getByText(/Network timeout loading locations/i)).toBeTruthy();
+      const clockInBtn = screen.getByRole('button', { name: /^Clock In$/i });
+      expect(clockInBtn.disabled).toBe(true);
     });
   });
 });

@@ -3053,6 +3053,28 @@ export default function PayrollContent() {
           background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
         }
 
+        :global(:root.dark) .kpi-card-net,
+        :global(:root.dark) .kpi-card-disbursed {
+          border-color: rgba(52, 211, 153, 0.35);
+          background: var(--success-light);
+        }
+
+        :global(:root.dark) .kpi-card-outstanding {
+          border-color: rgba(251, 191, 36, 0.35);
+          background: var(--warning-light);
+        }
+
+        :global(:root.dark) .kpi-icon-net,
+        :global(:root.dark) .kpi-icon-disbursed {
+          background: rgba(52, 211, 153, 0.2);
+          color: var(--success);
+        }
+
+        :global(:root.dark) .kpi-icon-outstanding {
+          background: rgba(251, 191, 36, 0.2);
+          color: var(--warning);
+        }
+
         .kpi-icon-badge {
           display: flex;
           align-items: center;

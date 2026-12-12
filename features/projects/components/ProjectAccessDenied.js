@@ -26,17 +26,17 @@ export default function ProjectAccessDenied({ reason = 'disabled' }) {
             align-items: center;
             justify-content: center;
             padding: 64px 24px;
-            background: white;
+            background: var(--bg-card);
             border-radius: var(--radius-lg, 12px);
             border: 1px solid var(--border, #e2e8f0);
             text-align: center;
             max-width: 540px;
             margin: 40px auto;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow-sm);
           }
           .icon-badge {
-            background: #fee2e2;
-            color: #ef4444;
+            background: var(--danger-light);
+            color: var(--danger);
             width: 80px;
             height: 80px;
             border-radius: 50%;

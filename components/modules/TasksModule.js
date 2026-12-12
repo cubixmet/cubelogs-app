@@ -16,7 +16,7 @@ export default function TasksModule() {
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            background: var(--bg-app);
             font-family: var(--font-sans);
           }
           .spinner {
@@ -29,7 +29,7 @@ export default function TasksModule() {
             margin-bottom: 16px;
           }
           .loading-text {
-            color: var(--primary-dark);
+            color: var(--text-main);
             font-weight: 600;
             font-size: 1.1rem;
           }

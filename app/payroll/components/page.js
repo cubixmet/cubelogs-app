@@ -243,20 +243,20 @@ function SalaryComponentsContent() {
                 paddingRight: searchQuery ? '36px' : '14px',
                 height: '40px',
                 borderRadius: '10px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#ffffff',
+                border: '1px solid var(--border)',
+                backgroundColor: 'var(--bg-input)',
                 fontSize: '0.86rem',
-                color: '#0f172a',
+                color: 'var(--text-main)',
                 outline: 'none',
                 boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
                 transition: 'all 0.2s ease'
               }}
               onFocus={e => {
-                e.target.style.borderColor = '#2563eb';
+                e.target.style.borderColor = 'var(--primary)';
                 e.target.style.boxShadow = '0 0 0 3px rgba(37, 99, 235, 0.12)';
               }}
               onBlur={e => {
-                e.target.style.borderColor = '#cbd5e1';
+                e.target.style.borderColor = 'var(--border)';
                 e.target.style.boxShadow = '0 1px 2px rgba(0,0,0,0.04)';
               }}
             />
@@ -269,7 +269,7 @@ function SalaryComponentsContent() {
                   right: '10px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  background: '#f1f5f9',
+                  background: 'var(--bg-card-nested)',
                   border: 'none',
                   borderRadius: '50%',
                   width: '20px',
@@ -278,7 +278,7 @@ function SalaryComponentsContent() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: '#64748b',
+                  color: 'var(--text-muted)',
                   padding: 0,
                   transition: 'background-color 0.15s ease, color 0.15s ease'
                 }}
@@ -296,11 +296,11 @@ function SalaryComponentsContent() {
             style={{
               height: '40px',
               borderRadius: '10px',
-              border: '1px solid #cbd5e1',
+              border: '1px solid var(--border)',
               fontSize: '0.85rem',
               padding: '0 14px',
-              backgroundColor: '#ffffff',
-              color: '#334155',
+              backgroundColor: 'var(--bg-input)',
+              color: 'var(--text-main)',
               outline: 'none',
               boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
               cursor: 'pointer',

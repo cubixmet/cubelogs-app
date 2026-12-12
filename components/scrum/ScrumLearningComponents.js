@@ -46,9 +46,9 @@ export function LearningModeToggle({ learningMode, onToggle }) {
         fontSize: 12,
         fontWeight: 700,
         cursor: 'pointer',
-        border: learningMode ? '1px solid #bfdbfe' : '1px solid #cbd5e1',
-        background: learningMode ? '#eff6ff' : '#f8fafc',
-        color: learningMode ? '#1e3a8a' : '#475569',
+        border: learningMode ? '1px solid var(--primary-border)' : '1px solid var(--border)',
+        background: learningMode ? 'var(--primary-light)' : 'var(--bg-card-nested)',
+        color: learningMode ? 'var(--primary)' : 'var(--text-secondary)',
         boxShadow: learningMode ? '0 2px 8px rgba(37, 99, 235, 0.12)' : 'none',
         transition: 'all 0.25s ease',
         userSelect: 'none'
@@ -121,19 +121,19 @@ export function GlobalScrumHeader({
     <div
       className="global-scrum-header"
       style={{
-        background: '#ffffff',
-        border: '1px solid #e2e8f0',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border)',
         borderRadius: 14,
         padding: '20px 24px',
         marginBottom: 20,
-        boxShadow: '0 2px 8px -2px rgba(15, 23, 42, 0.04)'
+        boxShadow: 'var(--shadow-sm)'
       }}
     >
       {/* Top Location & Learning Toggle Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: '#2563eb' }}>
           <MapPin size={13} color="#2563eb" />
-          <span style={{ color: '#475569', fontWeight: 600 }}>{location}</span>
+          <span style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>{location}</span>
         </div>
 
         {onToggleLearningMode && (
@@ -216,38 +216,38 @@ export function GlobalScrumHeader({
           paddingTop: 16,
           borderTop: '1px solid #f1f5f9'
         }}>
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '12px 14px', borderRadius: 10 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: 2 }}>
+          <div style={{ background: 'var(--bg-card-nested)', border: '1px solid var(--border)', padding: '12px 14px', borderRadius: 10 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-light)', textTransform: 'uppercase', marginBottom: 2 }}>
               Why does this exist?
             </div>
-            <div style={{ fontSize: 12, fontWeight: 600, color: '#1e293b' }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-main)' }}>
               {purpose}
             </div>
           </div>
 
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '12px 14px', borderRadius: 10 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: 2 }}>
+          <div style={{ background: 'var(--bg-card-nested)', border: '1px solid var(--border)', padding: '12px 14px', borderRadius: 10 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-light)', textTransform: 'uppercase', marginBottom: 2 }}>
               Primary Goal
             </div>
-            <div style={{ fontSize: 12, fontWeight: 600, color: '#1e293b' }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-main)' }}>
               {primaryGoal}
             </div>
           </div>
 
-          <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', padding: '12px 14px', borderRadius: 10 }}>
+          <div style={{ background: 'var(--primary-light)', border: '1px solid var(--primary-border)', padding: '12px 14px', borderRadius: 10 }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: '#2563eb', textTransform: 'uppercase', marginBottom: 2 }}>
               Next Step
             </div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#1e40af' }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--primary)' }}>
               {nextStep}
             </div>
           </div>
 
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '12px 14px', borderRadius: 10 }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: 2 }}>
+          <div style={{ background: 'var(--bg-card-nested)', border: '1px solid var(--border)', padding: '12px 14px', borderRadius: 10 }}>
+            <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-light)', textTransform: 'uppercase', marginBottom: 2 }}>
               Primary Roles
             </div>
-            <div style={{ fontSize: 12, fontWeight: 600, color: '#334155' }}>
+            <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)' }}>
               {whoUsesThis}
             </div>
           </div>
@@ -275,11 +275,11 @@ export function ScrumHelpPanel({
     <div
       className="scrum-help-panel"
       style={{
-        background: '#ffffff',
-        border: '1px solid #cbd5e1',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border)',
         borderRadius: 14,
         overflow: 'hidden',
-        boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)',
+        boxShadow: 'var(--shadow-sm)',
         marginBottom: 20
       }}
     >
@@ -293,15 +293,15 @@ export function ScrumHelpPanel({
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '14px 18px',
-          background: '#eff6ff',
+          background: 'var(--primary-light)',
           border: 'none',
-          borderBottom: isOpen ? '1px solid #bfdbfe' : 'none',
+          borderBottom: isOpen ? '1px solid var(--primary-border)' : 'none',
           cursor: 'pointer',
           textAlign: 'left'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ fontSize: 14, fontWeight: 700, color: '#1e40af' }}>{title}</span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--primary)' }}>{title}</span>
         </div>
         <span style={{ fontSize: 12, fontWeight: 700, color: '#2563eb' }}>
           {isOpen ? '▲ Collapse Guide' : '▼ Expand Guide'}
@@ -312,40 +312,40 @@ export function ScrumHelpPanel({
       {isOpen && (
         <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* Today's Scrum Tip */}
-          <div style={{ background: '#f8fafc', borderLeft: '4px solid #3b82f6', padding: '12px 14px', borderRadius: '0 8px 8px 0' }}>
+          <div style={{ background: 'var(--bg-card-nested)', borderLeft: '4px solid #3b82f6', padding: '12px 14px', borderRadius: '0 8px 8px 0' }}>
             <div style={{ fontSize: 11, fontWeight: 800, color: '#2563eb', textTransform: 'uppercase', marginBottom: 4 }}>
               Today's Tip: {tipTitle}
             </div>
-            <div style={{ fontSize: 13, color: '#334155', lineHeight: 1.5, marginBottom: 8 }}>
+            <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: 8 }}>
               {tipDescription}
             </div>
             {example && (
-              <div style={{ fontSize: 12, background: '#ffffff', border: '1px solid #e2e8f0', padding: '8px 10px', borderRadius: 6, color: '#475569', fontWeight: 600 }}>
+              <div style={{ fontSize: 12, background: 'var(--bg-card)', border: '1px solid var(--border)', padding: '8px 10px', borderRadius: 6, color: 'var(--text-secondary)', fontWeight: 600 }}>
                 <strong>Real Example (Food Delivery App):</strong><br />
-                <span style={{ color: '#0f172a' }}>{example}</span>
+                <span style={{ color: 'var(--text-main)' }}>{example}</span>
               </div>
             )}
           </div>
 
           {/* Why Am I Doing This */}
           {whyAmIDoingThis && (
-            <div style={{ fontSize: 12, color: '#475569', background: '#f0fdf4', border: '1px solid #bbf7d0', padding: '10px 12px', borderRadius: 8 }}>
-              <strong style={{ color: '#166534' }}>Why am I doing this?</strong><br />
-              <span style={{ color: '#15803d' }}>{whyAmIDoingThis}</span>
+            <div style={{ fontSize: 12, color: 'var(--text-secondary)', background: 'var(--success-light)', border: '1px solid var(--border)', padding: '10px 12px', borderRadius: 8 }}>
+              <strong style={{ color: 'var(--success)' }}>Why am I doing this?</strong><br />
+              <span style={{ color: 'var(--text-secondary)' }}>{whyAmIDoingThis}</span>
             </div>
           )}
 
           {/* Key Definitions List */}
           {definitions.length > 0 && (
             <div>
-              <div style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-main)', marginBottom: 8 }}>
                 Key Glossary & Definitions:
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {definitions.map((def, idx) => (
-                  <div key={idx} style={{ fontSize: 12, background: '#fafafa', border: '1px solid #f1f5f9', padding: '8px 10px', borderRadius: 6 }}>
+                  <div key={idx} style={{ fontSize: 12, background: 'var(--bg-card-nested)', border: '1px solid var(--border)', padding: '8px 10px', borderRadius: 6 }}>
                     <strong style={{ color: '#2563eb' }}>{def.term}: </strong>
-                    <span style={{ color: '#475569' }}>{def.definition}</span>
+                    <span style={{ color: 'var(--text-secondary)' }}>{def.definition}</span>
                   </div>
                 ))}
               </div>
@@ -368,8 +368,8 @@ export function ScrumSectionBanner({
 }) {
   return (
     <div style={{
-      background: '#eff6ff',
-      border: '1px solid #bfdbfe',
+      background: 'var(--primary-light)',
+      border: '1px solid var(--primary-border)',
       borderRadius: 12,
       padding: '16px 20px',
       marginBottom: 20,
@@ -380,10 +380,10 @@ export function ScrumSectionBanner({
       gap: 16
     }}>
       <div style={{ flex: 1, minWidth: 260 }}>
-        <h3 style={{ margin: '0 0 4px', fontSize: 15, fontWeight: 700, color: '#1e40af' }}>
+        <h3 style={{ margin: '0 0 4px', fontSize: 15, fontWeight: 700, color: 'var(--primary)' }}>
           {title}
         </h3>
-        <p style={{ margin: '0 0 6px', fontSize: 13, color: '#1e3a8a' }}>
+        <p style={{ margin: '0 0 6px', fontSize: 13, color: 'var(--text-main)' }}>
           {description}
         </p>
         {example && (
@@ -411,27 +411,27 @@ export function ScrumEmptyState({
 }) {
   return (
     <div style={{
-      background: '#ffffff',
-      border: '2px dashed #cbd5e1',
+      background: 'var(--bg-card)',
+      border: '2px dashed var(--border)',
       borderRadius: 14,
       padding: '40px 24px',
       textAlign: 'center',
       margin: '20px 0'
     }}>
       <div style={{ fontSize: 40, marginBottom: 12 }}>{icon}</div>
-      <h3 style={{ fontSize: 18, fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>
+      <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-main)', margin: '0 0 8px' }}>
         {title}
       </h3>
-      <p style={{ fontSize: 14, color: '#64748b', maxWidth: 480, margin: '0 auto 12px', lineHeight: 1.5 }}>
+      <p style={{ fontSize: 14, color: 'var(--text-light)', maxWidth: 480, margin: '0 auto 12px', lineHeight: 1.5 }}>
         {description}
       </p>
 
       {example && (
         <div style={{
           fontSize: 12,
-          background: '#eff6ff',
-          color: '#1e40af',
-          border: '1px solid #bfdbfe',
+          background: 'var(--primary-light)',
+          color: 'var(--primary)',
+          border: '1px solid var(--primary-border)',
           padding: '8px 14px',
           borderRadius: 8,
           maxWidth: 460,
@@ -481,16 +481,16 @@ export function BoardColumnGuide({ statusName, code }) {
 
   return (
     <div style={{
-      background: '#f8fafc',
-      border: '1px solid #e2e8f0',
+      background: 'var(--bg-card-nested)',
+      border: '1px solid var(--border)',
       borderRadius: 8,
       padding: '6px 10px',
       marginBottom: 10,
       fontSize: 11,
-      color: '#475569',
+      color: 'var(--text-secondary)',
       lineHeight: 1.3
     }}>
-      <strong style={{ color: '#0f172a' }}>{guide.title}:</strong> {guide.desc}
+      <strong style={{ color: 'var(--text-main)' }}>{guide.title}:</strong> {guide.desc}
     </div>
   );
 }

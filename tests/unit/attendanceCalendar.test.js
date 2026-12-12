@@ -8,9 +8,11 @@ import AttendanceDayCell from '../../components/modules/attendance/AttendanceDay
 import AttendanceDayDrawer from '../../components/modules/attendance/AttendanceDayDrawer';
 import {
   formatWorkedDuration,
+  getLogWorkedMinutes,
   getAttendanceStatusConfig,
   ATTENDANCE_STATUS_CONFIG
 } from '../../components/modules/attendance/attendanceStatusConfig';
+import { getAccurateCoordinates, calculateDistanceInMeters } from '../../lib/geolocation';
 
 describe('Shared Calendar & Attendance Calendar System Tests', () => {
 
@@ -320,6 +322,66 @@ describe('Shared Calendar & Attendance Calendar System Tests', () => {
     const cellEl = screen.getByRole('button');
     expect(cellEl.style.borderTop).toContain('2px solid');
     expect(cellEl.style.borderLeft).toContain('1px solid');
+  });
+
+  test('20. log.totalDuration in seconds (<=1440 and >1440) converts accurately to minutes in AttendanceDayCell', () => {
+    const { rerender } = render(
+      <AttendanceDayCell
+        dayNum={17}
+        isToday={false}
+        isBlank={false}
+        dateISO="2026-08-17"
+        log={{ status: 'Present', totalDuration: '600' }}
+      />
+    );
+    expect(getLogWorkedMinutes({ totalDuration: '600' })).toBe(10);
+    expect(screen.getByText('0h 10m')).toBeTruthy();
+
+    rerender(
+      <AttendanceDayCell
+        dayNum={17}
+        isToday={false}
+        isBlank={false}
+        dateISO="2026-08-17"
+        log={{ status: 'Present', totalDuration: '5400' }}
+      />
+    );
+    expect(screen.getByText('1h 30m')).toBeTruthy();
+  });
+
+  test('21. getAccurateCoordinates rejects coarse accuracy and has no localhost bypass', async () => {
+    const originalGeolocation = global.navigator.geolocation;
+    const mockWatch = jest.fn((successCb) => {
+      successCb({ coords: { latitude: 11.1143, longitude: 76.2274, accuracy: 2500 } });
+      return 1;
+    });
+    const mockClear = jest.fn();
+    Object.defineProperty(global.navigator, 'geolocation', {
+      configurable: true,
+      value: { watchPosition: mockWatch, clearWatch: mockClear }
+    });
+
+    await expect(
+      getAccurateCoordinates({ timeoutMs: 25, desiredAccuracyMeters: 50, maxAcceptableAccuracyMeters: 150 })
+    ).rejects.toMatchObject({ code: 'LOW_ACCURACY' });
+
+    const accurateWatch = jest.fn((successCb) => {
+      successCb({ coords: { latitude: 11.1143, longitude: 76.2274, accuracy: 25 } });
+      return 2;
+    });
+    Object.defineProperty(global.navigator, 'geolocation', {
+      configurable: true,
+      value: { watchPosition: accurateWatch, clearWatch: mockClear }
+    });
+
+    const pos = await getAccurateCoordinates({ timeoutMs: 100, desiredAccuracyMeters: 50, maxAcceptableAccuracyMeters: 150 });
+    expect(pos.coords.accuracy).toBe(25);
+    expect(calculateDistanceInMeters(11.1143, 76.2274, 11.1143, 76.2274)).toBe(0);
+
+    Object.defineProperty(global.navigator, 'geolocation', {
+      configurable: true,
+      value: originalGeolocation
+    });
   });
 
 });

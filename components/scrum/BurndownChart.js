@@ -5,7 +5,7 @@ import React from 'react';
 export default function BurndownChart({ burndownData }) {
   if (!burndownData || !burndownData.timeline || burndownData.timeline.length === 0) {
     return (
-      <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8', background: '#f8fafc', borderRadius: 8 }}>
+      <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-light)', background: 'var(--bg-card-nested)', border: '1px solid var(--border)', borderRadius: 8 }}>
         No burndown telemetry recorded yet for this sprint.
       </div>
     );
@@ -38,13 +38,13 @@ export default function BurndownChart({ burndownData }) {
     .join(' ');
 
   return (
-    <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 20 }}>
+    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: '#0f172a' }}>
+          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text-main)' }}>
             Sprint Burndown ({burndownData.sprint_name})
           </h3>
-          <span style={{ fontSize: 13, color: '#64748b' }}>
+          <span style={{ fontSize: 13, color: 'var(--text-light)' }}>
             Initial committed: {burndownData.initial_points} story points
           </span>
         </div>

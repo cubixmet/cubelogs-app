@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
 import { API_BASE_URL, apiFetch } from '@/lib/api';
+import { calculateDistanceInMeters, getAccurateCoordinates } from '@/lib/geolocation';
 import { projectService } from '@/lib/services/projectService';
 import {
   EmployeesIcon,
@@ -174,6 +175,8 @@ export default function Dashboard() {
   });
   const [ciSubmitting, setCiSubmitting] = useState(false);
   const [officeLocations, setOfficeLocations] = useState(() => cachedData?.officeLocations || []);
+  const [locationsLoading, setLocationsLoading] = useState(() => (isAttendanceEnabled ? !cachedData?.officeLocationsLoaded : false));
+  const [locationsError, setLocationsError] = useState('');
   const ciVideoRef = useRef(null);
   const ciLockRef = useRef(false);
 
@@ -199,19 +202,14 @@ export default function Dashboard() {
     }
   }, [ciModal, ciStream]);
 
-  const ciHaversine = (lat1, lon1, lat2, lon2) => {
-    const R = 6371000, toRad = d => d * Math.PI / 180;
-    const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
-    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  };
+  const ciHaversine = calculateDistanceInMeters;
 
-  const ciGetCoords = (ms = 3000) => new Promise((res, rej) =>
-    navigator.geolocation.getCurrentPosition(res,
-      () => navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: false, timeout: ms }),
-      { enableHighAccuracy: true, timeout: ms }
-    )
-  );
+  const ciGetCoords = () =>
+    getAccurateCoordinates({
+      timeoutMs: 10000,
+      desiredAccuracyMeters: 50,
+      maxAcceptableAccuracyMeters: 150,
+    });
 
   const ciStopCamera = () => {
     setCiStream(prev => { prev?.getTracks().forEach(t => t.stop()); return null; });
@@ -285,11 +283,9 @@ export default function Dashboard() {
     if (ciLockRef.current) return { success: false };
     ciLockRef.current = true;
     try {
-      const d = new Date();
-      const localToday = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       const responseLog = await apiFetch('/attendance/clock-in/', {
         method: 'POST',
-        body: JSON.stringify({ employeeId: parseInt(currentUser.id), date: localToday, verificationData }),
+        body: JSON.stringify({ employeeId: parseInt(currentUser.id), verificationData }),
       });
       const formattedLog = { ...responseLog, id: String(responseLog.id), employeeId: String(responseLog.employee) };
       setActiveLog(formattedLog);
@@ -335,8 +331,8 @@ export default function Dashboard() {
       const result = await ciApiClockIn({
         photo,
         coords: ciLocation
-          ? { lat: ciLocation.lat, lon: ciLocation.lon, distance: ciDistance, locationName: ciClosest?.name || 'Office' }
-          : { lat: 0, lon: 0, distance: 9999, locationName: 'Camera Fallback' }
+          ? { lat: ciLocation.lat, lon: ciLocation.lon }
+          : {}
       });
       if (result.success) {
         ciStopCamera();
@@ -356,6 +352,12 @@ export default function Dashboard() {
   };
 
   const handleDashboardClockIn = async () => {
+    if (locationsLoading) return;
+    if (locationsError) {
+      setError(locationsError);
+      return;
+    }
+
     setCiModal(true);
     setCiStep('checking');
     setCiError('');
@@ -393,7 +395,7 @@ export default function Dashboard() {
       if (inFence) {
         const result = await ciApiClockIn({
           photo: null,
-          coords: { lat, lon, distance: minDist < Infinity ? minDist : 0, locationName: closest?.name || 'Remote/Direct' }
+          coords: { lat, lon }
         });
         if (result.success) {
           setCiStep('success');
@@ -410,7 +412,11 @@ export default function Dashboard() {
         ciStartCamera('user');
       }
     } catch (err) {
-      setCiError('Location unavailable. Please verify with a live camera photo.');
+      const msg =
+        err?.code === 'LOW_ACCURACY' || err?.message
+          ? err.message
+          : 'Location unavailable. Please verify with a live camera photo.';
+      setCiError(msg);
       setCiStep('camera');
       ciStartCamera('user');
     }
@@ -579,7 +585,8 @@ export default function Dashboard() {
           projects: Array.isArray(projectsData) ? projectsData : [],
           statuses: Array.isArray(statusesData) ? statusesData : [],
           userAttendanceSummaries: _dashboardMemoryCache?.userAttendanceSummaries || [],
-          officeLocations: _dashboardMemoryCache?.officeLocations || []
+          officeLocations: _dashboardMemoryCache?.officeLocations || [],
+          officeLocationsLoaded: _dashboardMemoryCache?.officeLocationsLoaded || false
         };
         _dashboardMemoryCache = newCache;
         try {
@@ -651,23 +658,42 @@ export default function Dashboard() {
     }
   }, [fetchDashboardData]);
 
+  const loadOfficeLocations = useCallback(() => {
+    if (!currentUser || !isAttendanceEnabled) {
+      setLocationsLoading(false);
+      setLocationsError('');
+      return;
+    }
+    const uid = currentUser?.id ? String(currentUser.id) : null;
+    setLocationsLoading(true);
+    setLocationsError('');
+    apiFetch('/locations/')
+      .then((d) => {
+        const list = Array.isArray(d) ? d : (d?.results || []);
+        const mapped = list.map(l => ({ ...l, id: String(l.id) }));
+        setOfficeLocations(mapped);
+        setLocationsError('');
+        if (_dashboardMemoryCache && _dashboardMemoryCache.userId === uid) {
+          _dashboardMemoryCache.officeLocations = mapped;
+          _dashboardMemoryCache.officeLocationsLoaded = true;
+        }
+      })
+      .catch((err) => {
+        setLocationsError(err?.message || 'Failed to load office locations. Please retry before clocking in.');
+      })
+      .finally(() => {
+        setLocationsLoading(false);
+      });
+  }, [currentUser, isAttendanceEnabled]);
+
   useEffect(() => {
     if (authStatus === 'authenticated' && currentUser) {
       const uid = currentUser?.id ? String(currentUser.id) : null;
       const hasCache = Boolean(_dashboardMemoryCache && _dashboardMemoryCache.userId === uid);
       fetchDashboardData(hasCache);
-      if (isAttendanceEnabled) {
-        apiFetch('/locations/').then(d => {
-          const list = Array.isArray(d) ? d : (d?.results || []);
-          const mapped = list.map(l => ({ ...l, id: String(l.id) }));
-          setOfficeLocations(mapped);
-          if (_dashboardMemoryCache && _dashboardMemoryCache.userId === uid) {
-            _dashboardMemoryCache.officeLocations = mapped;
-          }
-        }).catch(() => { });
-      }
+      loadOfficeLocations();
     }
-  }, [authStatus, fetchDashboardData, isAttendanceEnabled, currentUser]);
+  }, [authStatus, fetchDashboardData, loadOfficeLocations, currentUser]);
 
   const handleRowClick = (empId) => {
     router.push(`/admin/employees/profile?id=${empId}`);
@@ -1346,9 +1372,32 @@ export default function Dashboard() {
 
                             <div className="clock-actions-row" style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid var(--border)' }}>
                               {!isClockedIn ? (
-                                <button className="btn btn-primary btn-lg full-width" onClick={handleDashboardClockIn}>
-                                  Clock In
-                                </button>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
+                                  {locationsError && (
+                                    <div className="alert-box alert-box-danger" style={{ padding: '10px 12px', fontSize: '0.8rem', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                                      <span>{locationsError}</span>
+                                      <button
+                                        type="button"
+                                        className="btn btn-secondary btn-sm"
+                                        onClick={loadOfficeLocations}
+                                        style={{ padding: '4px 10px', fontSize: '0.75rem', whiteSpace: 'nowrap' }}
+                                      >
+                                        Retry
+                                      </button>
+                                    </div>
+                                  )}
+                                  <button
+                                    className="btn btn-primary btn-lg full-width"
+                                    onClick={handleDashboardClockIn}
+                                    disabled={locationsLoading || Boolean(locationsError)}
+                                    style={{
+                                      opacity: (locationsLoading || locationsError) ? 0.65 : 1,
+                                      cursor: (locationsLoading || locationsError) ? 'not-allowed' : 'pointer'
+                                    }}
+                                  >
+                                    {locationsLoading ? 'Loading Locations...' : 'Clock In'}
+                                  </button>
+                                </div>
                               ) : (() => {
                                 const minMins = (dashboardMinSession != null) ? dashboardMinSession : (activeLog?.minimum_session_minutes != null ? activeLog.minimum_session_minutes : 5);
                                 const minSecs = minMins * 60;

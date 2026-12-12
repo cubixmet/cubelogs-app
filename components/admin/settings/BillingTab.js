@@ -123,7 +123,7 @@ export default function BillingTab({
             <div className="form-group" style={{ marginBottom: '14px' }}>
               <label className="form-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', fontWeight: '600', marginBottom: '6px', fontSize: '0.84rem' }}>
                 <span>Billable Employee Count</span>
-                <span style={{ fontSize: '0.72rem', backgroundColor: '#f1f5f9', color: '#475569', border: '1px solid #cbd5e1', padding: '2px 8px', borderRadius: '12px', fontWeight: '700', whiteSpace: 'nowrap' }}>🔒 Canonical</span>
+                <span style={{ fontSize: '0.72rem', backgroundColor: 'var(--bg-card-nested)', color: 'var(--text-secondary)', border: '1px solid var(--border)', padding: '2px 8px', borderRadius: '12px', fontWeight: '700', whiteSpace: 'nowrap' }}>🔒 Canonical</span>
               </label>
               <input
                 id="team-size"
@@ -131,7 +131,7 @@ export default function BillingTab({
                 readOnly
                 disabled
                 value={`${employeeCount}`}
-                style={{ border: '1px solid var(--border)', backgroundColor: '#f8fafc', color: 'var(--text-main)', padding: '8px 12px', borderRadius: '8px', fontSize: '0.95rem', fontWeight: '700', width: '100%', cursor: 'not-allowed', boxSizing: 'border-box' }}
+                style={{ border: '1px solid var(--border)', backgroundColor: 'var(--bg-input)', color: 'var(--text-main)', padding: '8px 12px', borderRadius: '8px', fontSize: '0.95rem', fontWeight: '700', width: '100%', cursor: 'not-allowed', boxSizing: 'border-box' }}
               />
             </div>
 
@@ -143,10 +143,10 @@ export default function BillingTab({
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {/* Attendance Management */}
-                <div className="addon-module-item" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 12px', border: '1px solid var(--border)', borderRadius: '10px', transition: 'all 0.25s ease', backgroundColor: premiumAddons.attendance ? 'var(--primary-light, #eff6ff)' : '#ffffff', borderColor: premiumAddons.attendance ? 'var(--primary-border, #bfdbfe)' : 'var(--border)', boxSizing: 'border-box', width: '100%', minWidth: 0 }}>
+                <div className="addon-module-item" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 12px', border: '1px solid var(--border)', borderRadius: '10px', transition: 'all 0.25s ease', backgroundColor: premiumAddons.attendance ? 'var(--primary-light, #eff6ff)' : 'var(--bg-card)', borderColor: premiumAddons.attendance ? 'var(--primary-border, #bfdbfe)' : 'var(--border)', boxSizing: 'border-box', width: '100%', minWidth: 0 }}>
                   <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
                     <strong style={{ fontSize: '0.88rem', fontWeight: '600', color: 'var(--text-main)', wordBreak: 'break-word' }}>Attendance Management</strong>
-                    <span style={{ fontSize: '0.72rem', backgroundColor: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', padding: '2px 6px', borderRadius: '12px', fontWeight: '700', whiteSpace: 'nowrap' }}>₹{attPrice} / employee / month</span>
+                    <span style={{ fontSize: '0.72rem', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', border: '1px solid var(--primary-border)', padding: '2px 6px', borderRadius: '12px', fontWeight: '700', whiteSpace: 'nowrap' }}>₹{attPrice} / employee / month</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
                     {toggleLoading.attendance ? (
@@ -192,10 +192,10 @@ export default function BillingTab({
                 </div>
 
                 {/* Project & Tasks Management */}
-                <div className="addon-module-item" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 12px', border: '1px solid var(--border)', borderRadius: '10px', transition: 'all 0.25s ease', backgroundColor: premiumAddons.project ? 'var(--primary-light, #eff6ff)' : '#ffffff', borderColor: premiumAddons.project ? 'var(--primary-border, #bfdbfe)' : 'var(--border)', boxSizing: 'border-box', width: '100%', minWidth: 0 }}>
+                <div className="addon-module-item" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '10px 12px', border: '1px solid var(--border)', borderRadius: '10px', transition: 'all 0.25s ease', backgroundColor: premiumAddons.project ? 'var(--primary-light, #eff6ff)' : 'var(--bg-card)', borderColor: premiumAddons.project ? 'var(--primary-border, #bfdbfe)' : 'var(--border)', boxSizing: 'border-box', width: '100%', minWidth: 0 }}>
                   <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
                     <strong style={{ fontSize: '0.88rem', fontWeight: '600', color: 'var(--text-main)', wordBreak: 'break-word' }}>Project & Tasks Management</strong>
-                    <span style={{ fontSize: '0.72rem', backgroundColor: '#eff6ff', color: '#2563eb', border: '1px solid #bfdbfe', padding: '2px 6px', borderRadius: '12px', fontWeight: '700', whiteSpace: 'nowrap' }}>₹{tasksPrice} / employee / month</span>
+                    <span style={{ fontSize: '0.72rem', backgroundColor: 'var(--primary-light)', color: 'var(--primary)', border: '1px solid var(--primary-border)', padding: '2px 6px', borderRadius: '12px', fontWeight: '700', whiteSpace: 'nowrap' }}>₹{tasksPrice} / employee / month</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
                     {toggleLoading.project ? (

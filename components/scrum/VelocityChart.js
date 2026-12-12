@@ -9,7 +9,7 @@ export default function VelocityChart({ data, velocityData }) {
 
   if (!sprints || sprints.length === 0) {
     return (
-      <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8', background: '#f8fafc', borderRadius: 8 }}>
+      <div style={{ padding: 24, textAlign: 'center', color: 'var(--text-light)', background: 'var(--bg-card-nested)', border: '1px solid var(--border)', borderRadius: 8 }}>
         No completed sprints available for velocity tracking yet.
       </div>
     );
@@ -18,24 +18,24 @@ export default function VelocityChart({ data, velocityData }) {
   const maxVal = Math.max(...sprints.map(v => Math.max(v.committed_points || 0, v.completed_points || 0, v.capacity || 0)), 1);
 
   return (
-    <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 20 }}>
+    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: 20 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 12 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: '#0f172a' }}>
+            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600, color: 'var(--text-main)' }}>
               Historical Sprint Velocity
             </h3>
-            <span style={{ fontSize: 12, background: '#eff6ff', color: '#1d4ed8', fontWeight: 700, padding: '3px 10px', borderRadius: 12, border: '1px solid #bfdbfe' }}>
+            <span style={{ fontSize: 12, background: 'var(--primary-light)', color: 'var(--primary)', fontWeight: 700, padding: '3px 10px', borderRadius: 12, border: '1px solid var(--primary-border)' }}>
               Avg Velocity: {avgVelocity} pts/sprint
             </span>
           </div>
-          <span style={{ fontSize: 13, color: '#64748b' }}>
+          <span style={{ fontSize: 13, color: 'var(--text-light)' }}>
             Completed story points over past sprints
           </span>
         </div>
         <div style={{ display: 'flex', gap: 16, fontSize: 12, fontWeight: 500 }}>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#64748b' }}>
-            <span style={{ width: 12, height: 12, background: '#cbd5e1', borderRadius: 2 }} /> Committed Points
+          <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-light)' }}>
+            <span style={{ width: 12, height: 12, background: 'var(--border)', borderRadius: 2 }} /> Committed Points
           </span>
           <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#16a34a' }}>
             <span style={{ width: 12, height: 12, background: '#16a34a', borderRadius: 2 }} /> Completed Points
@@ -43,7 +43,7 @@ export default function VelocityChart({ data, velocityData }) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 24, height: 180, borderBottom: '1px solid #e2e8f0', paddingBottom: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 24, height: 180, borderBottom: '1px solid var(--border)', paddingBottom: 8 }}>
         {sprints.map((sp) => {
           const commHeight = Math.round(((sp.committed_points || 0) / maxVal) * 140);
           const compHeight = Math.round(((sp.completed_points || 0) / maxVal) * 140);

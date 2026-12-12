@@ -37,21 +37,21 @@ export default function ScrumGuidedWorkflow({ projectId, currentStepId = 1, prog
   };
 
   return (
-    <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '20px 24px', boxShadow: '0 4px 12px rgba(0, 0, 0, 0.03)', marginBottom: 24 }}>
+    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: '20px 24px', boxShadow: 'var(--shadow-sm)', marginBottom: 24 }}>
       {/* Header & Learn Mode Toggle */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 10, background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 18 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--primary-light)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 18 }}>
             🚀
           </div>
           <div>
-            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#0f172a' }}>Guided Scrum Workflow</h3>
-            <span style={{ fontSize: 12, color: '#64748b' }}>Standard Agile Execution Lifecycle</span>
+            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: 'var(--text-main)' }}>Guided Scrum Workflow</h3>
+            <span style={{ fontSize: 12, color: 'var(--text-light)' }}>Standard Agile Execution Lifecycle</span>
           </div>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: '#334155' }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>
             Progress: <strong style={{ color: '#2563eb' }}>{progressPercentage}%</strong>
           </span>
           <button
@@ -63,9 +63,9 @@ export default function ScrumGuidedWorkflow({ projectId, currentStepId = 1, prog
               fontSize: 12,
               fontWeight: 600,
               cursor: 'pointer',
-              border: learnMode ? '1px solid #3b82f6' : '1px solid #cbd5e1',
-              background: learnMode ? '#eff6ff' : '#f8fafc',
-              color: learnMode ? '#1d4ed8' : '#64748b',
+              border: learnMode ? '1px solid #3b82f6' : '1px solid var(--border)',
+              background: learnMode ? 'var(--primary-light)' : 'var(--bg-card-nested)',
+              color: learnMode ? 'var(--primary)' : 'var(--text-secondary)',
               display: 'flex',
               alignItems: 'center',
               gap: 6,
@@ -78,7 +78,7 @@ export default function ScrumGuidedWorkflow({ projectId, currentStepId = 1, prog
       </div>
 
       {/* Progress Bar */}
-      <div style={{ width: '100%', height: 8, background: '#f1f5f9', borderRadius: 4, overflow: 'hidden', marginBottom: 20 }}>
+      <div style={{ width: '100%', height: 8, background: 'var(--bg-active)', borderRadius: 4, overflow: 'hidden', marginBottom: 20 }}>
         <div
           style={{
             height: '100%',

@@ -44,13 +44,13 @@ function DashboardCalendar({
   const getAttendanceTint = (statusKey) => {
     if (!statusKey) return null;
     const key = String(statusKey).trim();
-    if (key === 'Present' || key === 'In Progress' || key === 'Active') return '#f0fdf4';
-    if (key === 'Absent') return '#fff1f2';
-    if (key === 'Late') return '#fffbeb';
-    if (key === 'Half Day') return '#eef2ff';
-    if (key === 'Leave') return '#faf5ff';
-    if (key === 'Not Started' || key === 'Pending') return '#f8fafc';
-    if (key === 'Needs Review' || key === 'Incomplete') return '#fff7ed';
+    if (key === 'Present' || key === 'In Progress' || key === 'Active') return 'var(--success-light)';
+    if (key === 'Absent') return 'var(--danger-light)';
+    if (key === 'Late') return 'var(--warning-light)';
+    if (key === 'Half Day') return 'var(--info-light)';
+    if (key === 'Leave') return 'var(--secondary-light)';
+    if (key === 'Not Started' || key === 'Pending') return 'var(--bg-card-nested)';
+    if (key === 'Needs Review' || key === 'Incomplete') return 'var(--warning-light)';
     return null;
   };
 
@@ -212,8 +212,8 @@ function DashboardCalendar({
 
     let cellStyle = {
       borderRadius: 'var(--radius-sm)',
-      border: '1px solid #e2e8f0',
-      background: 'rgba(255, 255, 255, 0.5)',
+      border: '1px solid var(--border)',
+      background: 'var(--bg-card)',
     };
 
     let dotBg = '';
@@ -221,23 +221,23 @@ function DashboardCalendar({
 
     if (holidayData) {
       if (holidayData.type === 'weekly') {
-        cellStyle.background = 'linear-gradient(145deg, #fef2f2, #fee2e2)';
-        cellStyle.border = '1px solid #fecaca';
+        cellStyle.background = 'var(--danger-light)';
+        cellStyle.border = '1px solid var(--danger-border)';
         dotBg = 'linear-gradient(135deg, #ef4444, #dc2626)';
         dotBorder = '#ef4444';
       } else if (holidayData.type === 'monthly') {
-        cellStyle.background = 'linear-gradient(145deg, #fffbeb, #fef3c7)';
-        cellStyle.border = '1px solid #fde68a';
+        cellStyle.background = 'var(--warning-light)';
+        cellStyle.border = '1px solid var(--warning)';
         dotBg = 'linear-gradient(135deg, #f59e0b, #d97706)';
         dotBorder = '#f59e0b';
       } else if (holidayData.type === 'yearly') {
-        cellStyle.background = 'linear-gradient(145deg, #f5f3ff, #ede9fe)';
-        cellStyle.border = '1px solid #ddd6fe';
+        cellStyle.background = 'var(--secondary-light)';
+        cellStyle.border = '1px solid var(--primary-border)';
         dotBg = 'linear-gradient(135deg, #8b5cf6, #7c3aed)';
         dotBorder = '#8b5cf6';
       } else {
-        cellStyle.background = 'linear-gradient(145deg, #eff6ff, #dbeafe)';
-        cellStyle.border = '1px solid #bfdbfe';
+        cellStyle.background = 'var(--primary-light)';
+        cellStyle.border = '1px solid var(--primary-border)';
         dotBg = 'linear-gradient(135deg, #3b82f6, #1d4ed8)';
         dotBorder = '#3b82f6';
       }
@@ -246,10 +246,10 @@ function DashboardCalendar({
       if (hasAtt) {
         if (attStatus === 'In Progress' || isActiveSession || attSummary?.is_open_session) {
           cellStyle.border = '2px solid #10b981';
-          cellStyle.background = 'linear-gradient(135deg, #fef2f2 35%, #ecfdf5 100%)';
+          cellStyle.background = 'var(--success-light)';
         } else if (attStatus === 'Present' || attStatus === 'Late' || attStatus === 'Half Day' || attStatus === 'Incomplete') {
           cellStyle.border = '1.5px solid #10b981';
-          cellStyle.background = 'linear-gradient(135deg, #fef2f2 35%, #f0fdf4 100%)';
+          cellStyle.background = 'var(--success-light)';
         }
       }
     } else if (hasAtt) {

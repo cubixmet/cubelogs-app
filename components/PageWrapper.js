@@ -62,7 +62,7 @@ export default function PageWrapper({ children, title, requiredPermission, requi
         alignItems: 'center',
         justifyContent: 'center',
         minHeight: '100vh',
-        background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
+        background: 'var(--bg-app)',
         fontFamily: 'var(--font-sans)'
       }}>
         <div className="spinner" style={{
@@ -75,7 +75,7 @@ export default function PageWrapper({ children, title, requiredPermission, requi
           marginBottom: 16
         }}></div>
         <span className="loading-text" style={{
-          color: 'var(--primary-dark, #0c1e3d)',
+          color: 'var(--text-main, #0c1e3d)',
           fontWeight: 600,
           fontSize: '1.1rem'
         }}>Loading CubeLogs...</span>
@@ -95,7 +95,7 @@ export default function PageWrapper({ children, title, requiredPermission, requi
         alignItems: 'center',
         justifyContent: 'center',
         minHeight: '100vh',
-        background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
+        background: 'var(--bg-app)',
         fontFamily: 'var(--font-sans)'
       }}>
         <div className="panel alert-box alert-box-danger" style={{ maxWidth: '460px', textAlign: 'center', margin: '0 20px', padding: '32px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>

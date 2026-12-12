@@ -94,7 +94,7 @@ function VerifyMagicLinkContent() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.1) 0%, rgba(30, 58, 138, 0.15) 100%), #f8fafc;
+          background: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.1) 0%, rgba(30, 58, 138, 0.15) 100%), var(--bg-app);
           padding: 20px;
           font-family: var(--font-sans);
         }
@@ -102,11 +102,11 @@ function VerifyMagicLinkContent() {
         .verify-card {
           width: 100%;
           max-width: 440px;
-          background: rgba(255, 255, 255, 0.9);
+          background: var(--surface-glass);
           backdrop-filter: blur(15px);
           -webkit-backdrop-filter: blur(15px);
-          border: 1px solid rgba(255, 255, 255, 0.6);
-          box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+          border: 1px solid var(--border);
+          box-shadow: var(--shadow-lg);
           border-radius: var(--radius-lg);
           padding: 40px 32px;
           text-align: center;

@@ -292,8 +292,8 @@ export default function TiptapReadOnly({ content = '', className = '', enableToc
       )}
 
       <div style={{
-        background: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
-        border: '1px solid #e2e8f0',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border)',
         borderRadius: 12,
         padding: '14px 18px',
         position: 'relative',

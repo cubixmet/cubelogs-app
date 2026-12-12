@@ -310,7 +310,7 @@ export default function OnboardingDashboard() {
           justify-content: center;
           min-height: 100vh;
           width: 100%;
-          background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+          background: var(--bg-app);
           font-family: var(--font-sans);
           padding: 24px;
         }
@@ -318,11 +318,11 @@ export default function OnboardingDashboard() {
         .onboard-card {
           width: 100%;
           max-width: 500px;
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
           border-radius: 24px;
           padding: 40px;
-          box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.08);
+          box-shadow: var(--shadow-lg);
         }
 
         .onboard-header {
@@ -332,28 +332,28 @@ export default function OnboardingDashboard() {
 
         .logo-badge {
           display: inline-block;
-          background: #eff6ff;
-          color: #2563eb;
+          background: var(--primary-light);
+          color: var(--primary);
           font-weight: 700;
           font-size: 0.8rem;
           padding: 6px 14px;
           border-radius: 12px;
           margin-bottom: 16px;
           letter-spacing: 0.02em;
-          border: 1px solid #dbeafe;
+          border: 1px solid var(--primary-border);
         }
 
         .onboard-header h1 {
           font-size: 1.75rem;
           font-weight: 800;
-          color: #1e3a8a;
+          color: var(--text-main);
           margin: 0 0 10px 0;
           letter-spacing: -0.02em;
         }
 
         .subtitle {
           font-size: 0.9rem;
-          color: #475569;
+          color: var(--text-secondary);
           line-height: 1.5;
           margin: 0;
         }
@@ -370,9 +370,9 @@ export default function OnboardingDashboard() {
         }
 
         .alert-message.error {
-          background: #fef2f2;
-          border: 1px solid #fee2e2;
-          color: #ef4444;
+          background: var(--danger-light);
+          border: 1px solid var(--danger-border);
+          color: var(--danger);
         }
 
         .onboard-form {
@@ -390,13 +390,13 @@ export default function OnboardingDashboard() {
         .form-label {
           font-size: 0.85rem;
           font-weight: 600;
-          color: #334155;
+          color: var(--text-main);
         }
 
         .form-input {
-          background: #f8fafc;
-          border: 1px solid #cbd5e1;
-          color: #0f172a;
+          background: var(--bg-input);
+          border: 1px solid var(--border);
+          color: var(--text-main);
           border-radius: 12px;
           padding: 12px 16px;
           font-size: 0.92rem;
@@ -406,13 +406,13 @@ export default function OnboardingDashboard() {
 
         .form-input:focus {
           border-color: #2563eb;
-          background: #ffffff;
+          background: var(--bg-card);
           box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
         .form-hint {
           font-size: 0.75rem;
-          color: #64748b;
+          color: var(--text-light);
           line-height: 1.4;
         }
 
@@ -430,8 +430,8 @@ export default function OnboardingDashboard() {
           justify-content: center;
           width: 100%;
           min-height: 110px;
-          background: #f8fafc;
-          border: 2px dashed #cbd5e1;
+          background: var(--bg-card-nested);
+          border: 2px dashed var(--border);
           border-radius: 16px;
           cursor: pointer;
           transition: all 0.2s ease;
@@ -441,7 +441,7 @@ export default function OnboardingDashboard() {
 
         .file-uploader-label:hover {
           border-color: #2563eb;
-          background: #eff6ff;
+          background: var(--primary-light);
         }
 
         .uploader-placeholder {
@@ -459,12 +459,12 @@ export default function OnboardingDashboard() {
         .uploader-text {
           font-size: 0.88rem;
           font-weight: 600;
-          color: #334155;
+          color: var(--text-main);
         }
 
         .uploader-subtext {
           font-size: 0.72rem;
-          color: #64748b;
+          color: var(--text-light);
         }
 
         .logo-preview-box {
@@ -549,14 +549,14 @@ export default function OnboardingDashboard() {
 
         .btn-logout {
           background: transparent;
-          color: #475569;
-          border: 1px solid #cbd5e1;
+          color: var(--text-secondary);
+          border: 1px solid var(--border);
         }
 
         .btn-logout:hover {
-          background: #fee2e2;
-          color: #dc2626;
-          border-color: #fca5a5;
+          background: var(--danger-light);
+          color: var(--danger);
+          border-color: var(--danger-border);
         }
       `}</style>
     </div>

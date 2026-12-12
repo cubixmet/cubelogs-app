@@ -342,13 +342,13 @@ export default function ProjectStoriesPage() {
                   display: 'grid',
                   gridTemplateColumns: '120px 1fr 130px 140px 100px 80px 120px',
                   gap: 12, padding: '14px 18px',
-                  borderBottom: isLast ? 'none' : '1px solid #f1f5f9',
+                  borderBottom: isLast ? 'none' : '1px solid var(--border)',
                   textDecoration: 'none',
                   alignItems: 'center',
                   transition: 'background 0.15s ease',
                   cursor: 'pointer',
                 }}
-                onMouseEnter={e => e.currentTarget.style.background = '#f8fafc'}
+                onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-hover)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
               >
                 {/* Story Key */}

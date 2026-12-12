@@ -10,9 +10,9 @@ export function EmployeeTable({ employees = [], onEdit, onDelete }) {
   }
 
   return (
-    <div className="overflow-x-auto border border-gray-200 rounded-lg shadow-sm">
-      <table className="min-w-full divide-y divide-gray-200 text-sm">
-        <thead className="bg-gray-50 text-gray-700">
+    <div className="overflow-x-auto border border-gray-200 dark:border-slate-700 rounded-lg shadow-sm">
+      <table className="min-w-full divide-y divide-gray-200 dark:divide-slate-700 text-sm">
+        <thead className="bg-gray-50 dark:bg-slate-900 text-gray-700 dark:text-slate-300">
           <tr>
             <th scope="col" className="px-4 py-3 text-left font-semibold">Name</th>
             <th scope="col" className="px-4 py-3 text-left font-semibold">Email</th>
@@ -21,14 +21,14 @@ export function EmployeeTable({ employees = [], onEdit, onDelete }) {
             <th scope="col" className="px-4 py-3 font-semibold text-right">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200 bg-white">
+        <tbody className="divide-y divide-gray-200 dark:divide-slate-700 bg-white dark:bg-slate-800">
           {employees.map((emp) => (
-            <tr key={emp.id} className="hover:bg-gray-50 transition">
-              <td className="px-4 py-3 font-medium text-gray-900">
+            <tr key={emp.id} className="hover:bg-gray-50 dark:hover:bg-slate-700/60 transition">
+              <td className="px-4 py-3 font-medium text-gray-900 dark:text-slate-100">
                 {emp.name || `${emp.first_name || ''} ${emp.last_name || ''}`.trim() || 'N/A'}
               </td>
-              <td className="px-4 py-3 text-gray-600">{emp.email}</td>
-              <td className="px-4 py-3 text-gray-600">{emp.designation || 'Staff'}</td>
+              <td className="px-4 py-3 text-gray-600 dark:text-slate-300">{emp.email}</td>
+              <td className="px-4 py-3 text-gray-600 dark:text-slate-300">{emp.designation || 'Staff'}</td>
               <td className="px-4 py-3">
                 {emp.isSuperAdmin ? (
                   <Badge variant="primary">Super Admin</Badge>

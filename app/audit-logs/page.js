@@ -577,11 +577,11 @@ function AuditLogsContent() {
       <style jsx>{`
         /* ─── Header Banner ─── */
         .audit-header-banner {
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
           border-radius: 12px;
           padding: 14px 18px;
-          box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+          box-shadow: var(--shadow-sm);
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -600,12 +600,12 @@ function AuditLogsContent() {
           width: 36px;
           height: 36px;
           border-radius: 8px;
-          background: #eff6ff;
-          border: 1px solid #bfdbfe;
+          background: var(--primary-light);
+          border: 1px solid var(--primary-border);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #2563eb;
+          color: var(--primary);
           flex-shrink: 0;
         }
 
@@ -613,9 +613,9 @@ function AuditLogsContent() {
           font-size: 9.5px;
           font-weight: 700;
           text-transform: uppercase;
-          color: #2563eb;
-          background: #eff6ff;
-          border: 1px solid #bfdbfe;
+          color: var(--primary);
+          background: var(--primary-light);
+          border: 1px solid var(--primary-border);
           padding: 1px 6px;
           border-radius: 4px;
         }
@@ -624,14 +624,14 @@ function AuditLogsContent() {
           margin: 2px 0 0;
           font-size: 16px;
           font-weight: 800;
-          color: #0f172a;
+          color: var(--text-main);
           line-height: 1.25;
         }
 
         .audit-header-desc {
           margin: 0;
           font-size: 11.5px;
-          color: #64748b;
+          color: var(--text-secondary);
           line-height: 1.35;
         }
 
@@ -666,12 +666,12 @@ function AuditLogsContent() {
         }
 
         .audit-btn-secondary {
-          background: #f8fafc;
-          color: #334155;
-          border: 1px solid #cbd5e1;
+          background: var(--bg-card-nested);
+          color: var(--text-secondary);
+          border: 1px solid var(--border);
         }
         .audit-btn-secondary:hover {
-          background: #f1f5f9;
+          background: var(--bg-active);
         }
 
         /* ─── KPI Summary Cards (Compact 2-col on mobile) ─── */
@@ -689,11 +689,11 @@ function AuditLogsContent() {
         }
 
         .audit-kpi-card {
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
           border-radius: 10px;
           padding: 9px 12px;
-          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+          box-shadow: var(--shadow-sm);
           display: flex;
           flex-direction: column;
           justify-content: center;
@@ -703,7 +703,7 @@ function AuditLogsContent() {
         .audit-kpi-label {
           font-size: 9.5px;
           font-weight: 700;
-          color: #64748b;
+          color: var(--text-secondary);
           text-transform: uppercase;
           letter-spacing: 0.03em;
           white-space: nowrap;
@@ -714,7 +714,7 @@ function AuditLogsContent() {
         .audit-kpi-value {
           font-size: 19px;
           font-weight: 800;
-          color: #0f172a;
+          color: var(--text-main);
           margin-top: 1px;
           line-height: 1.15;
         }
@@ -732,11 +732,11 @@ function AuditLogsContent() {
         .audit-filter-panel {
           display: flex;
           gap: 8px;
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
           border-radius: 10px;
           padding: 10px 12px;
-          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+          box-shadow: var(--shadow-sm);
           flex-wrap: wrap;
         }
 
@@ -758,7 +758,7 @@ function AuditLogsContent() {
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.04em;
-          color: #64748b;
+          color: var(--text-secondary);
         }
 
         .audit-search-wrapper {
@@ -770,7 +770,7 @@ function AuditLogsContent() {
         .audit-search-icon {
           position: absolute;
           left: 9px;
-          color: #94a3b8;
+          color: var(--text-light);
           display: flex;
           align-items: center;
           pointer-events: none;
@@ -779,11 +779,11 @@ function AuditLogsContent() {
         .audit-filter-input {
           height: 31px;
           border-radius: 6px;
-          border: 1px solid #cbd5e1;
-          background: #ffffff;
+          border: 1px solid var(--border);
+          background: var(--bg-input);
           font-size: 11px;
           padding: 0 8px;
-          color: #0f172a;
+          color: var(--text-main);
           outline: none;
           width: 100%;
           transition: border-color 0.15s ease;
@@ -804,10 +804,10 @@ function AuditLogsContent() {
 
         /* ─── Table Card & Dense Rows ─── */
         .audit-table-card {
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
           border-radius: 10px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+          box-shadow: var(--shadow-sm);
           overflow: hidden;
         }
 
@@ -825,11 +825,11 @@ function AuditLogsContent() {
         }
 
         .audit-dense-table th {
-          background-color: #f8fafc;
+          background-color: var(--bg-card-nested);
           padding: 7px 10px;
           font-weight: 700;
-          color: #475569;
-          border-bottom: 1px solid #e2e8f0;
+          color: var(--text-secondary);
+          border-bottom: 1px solid var(--border);
           text-transform: uppercase;
           font-size: 9.5px;
           letter-spacing: 0.04em;
@@ -838,7 +838,7 @@ function AuditLogsContent() {
 
         .audit-dense-table td {
           padding: 6px 10px;
-          border-bottom: 1px solid #f1f5f9;
+          border-bottom: 1px solid var(--border);
           vertical-align: middle;
         }
 
@@ -848,7 +848,7 @@ function AuditLogsContent() {
         }
 
         .audit-table-row:hover {
-          background-color: #f8fafc;
+          background-color: var(--bg-hover);
         }
 
         .time-cell-box {
@@ -858,21 +858,21 @@ function AuditLogsContent() {
 
         .time-text-abs {
           font-size: 10.5px;
-          color: #1e293b;
+          color: var(--text-main);
           font-weight: 500;
           white-space: nowrap;
         }
 
         .time-text-rel {
           font-size: 9px;
-          color: #94a3b8;
+          color: var(--text-light);
           line-height: 1;
           margin-top: 1px;
         }
 
         .user-name-text {
           font-weight: 600;
-          color: #1e293b;
+          color: var(--text-main);
           font-size: 11px;
           white-space: nowrap;
           overflow: hidden;
@@ -882,7 +882,7 @@ function AuditLogsContent() {
         }
 
         .details-summary-text {
-          color: #475569;
+          color: var(--text-secondary);
           line-height: 1.35;
           font-size: 11px;
           display: -webkit-box;
@@ -893,20 +893,20 @@ function AuditLogsContent() {
         }
 
         .ip-badge {
-          background-color: #f1f5f9;
+          background-color: var(--bg-card-nested);
           padding: 1px 5px;
           border-radius: 4px;
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
           font-size: 10px;
-          color: #475569;
-          border: 1px solid #e2e8f0;
+          color: var(--text-secondary);
+          border: 1px solid var(--border);
           white-space: nowrap;
         }
 
         .inspect-btn {
-          border: 1px solid #bfdbfe;
-          background: #eff6ff;
-          color: #2563eb;
+          border: 1px solid var(--primary-border);
+          background: var(--primary-light);
+          color: var(--primary);
           font-size: 9.5px;
           font-weight: 600;
           padding: 2px 8px;
@@ -924,14 +924,14 @@ function AuditLogsContent() {
           display: flex;
           justify-content: center;
           padding: 10px;
-          background-color: #f8fafc;
-          border-top: 1px solid #e2e8f0;
+          background-color: var(--bg-card-nested);
+          border-top: 1px solid var(--border);
         }
 
         .audit-load-more-btn {
-          border: 1px solid #cbd5e1;
-          background: #ffffff;
-          color: #334155;
+          border: 1px solid var(--border);
+          background: var(--bg-card);
+          color: var(--text-main);
           padding: 5px 14px;
           border-radius: 6px;
           font-size: 11px;
@@ -941,7 +941,7 @@ function AuditLogsContent() {
         }
 
         .audit-load-more-btn:hover {
-          background: #f1f5f9;
+          background: var(--bg-hover);
         }
 
         .audit-loading-wrapper {
@@ -950,7 +950,7 @@ function AuditLogsContent() {
           align-items: center;
           gap: 10px;
           padding: 40px;
-          color: #2563eb;
+          color: var(--primary);
           font-size: 12px;
           font-weight: 600;
         }
@@ -958,8 +958,8 @@ function AuditLogsContent() {
         .audit-spinner {
           width: 32px;
           height: 32px;
-          border: 3px solid #bfdbfe;
-          border-top-color: #2563eb;
+          border: 3px solid var(--primary-border);
+          border-top-color: var(--primary);
           border-radius: 50%;
           animation: spin 0.8s linear infinite;
         }
@@ -972,11 +972,11 @@ function AuditLogsContent() {
         .audit-empty-card {
           padding: 40px 20px;
           text-align: center;
-          background: #ffffff;
+          background: var(--bg-card);
           border-radius: 10px;
-          border: 1px dashed #cbd5e1;
+          border: 1px dashed var(--border);
           font-size: 12px;
-          color: #64748b;
+          color: var(--text-secondary);
         }
 
         /* ─── Detail Modal Backdrop & Card ─── */
@@ -996,7 +996,8 @@ function AuditLogsContent() {
         }
 
         .audit-modal-card {
-          background: #ffffff;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
           border-radius: 12px;
           width: 100%;
           maxWidth: 480px;
@@ -1009,20 +1010,20 @@ function AuditLogsContent() {
 
         .audit-modal-header {
           padding: 11px 14px;
-          border-bottom: 1px solid #e2e8f0;
+          border-bottom: 1px solid var(--border);
           display: flex;
           align-items: center;
           justify-content: space-between;
-          background: #f8fafc;
+          background: var(--bg-card-nested);
         }
 
         .audit-modal-header-icon {
           width: 28px;
           height: 28px;
           border-radius: 6px;
-          background: #eff6ff;
-          border: 1px solid #bfdbfe;
-          color: #2563eb;
+          background: var(--primary-light);
+          border: 1px solid var(--primary-border);
+          color: var(--primary);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -1033,7 +1034,7 @@ function AuditLogsContent() {
           border: none;
           background: none;
           cursor: pointer;
-          color: #64748b;
+          color: var(--text-light);
           font-size: 14px;
           padding: 4px;
           border-radius: 4px;
@@ -1051,8 +1052,8 @@ function AuditLogsContent() {
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 8px 12px;
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card-nested);
+          border: 1px solid var(--border);
           border-radius: 8px;
           padding: 10px 12px;
         }
@@ -1067,21 +1068,21 @@ function AuditLogsContent() {
           font-size: 9.5px;
           font-weight: 700;
           text-transform: uppercase;
-          color: #64748b;
+          color: var(--text-light);
           letter-spacing: 0.03em;
         }
 
         .detail-meta-val {
           font-size: 11px;
           font-weight: 600;
-          color: #0f172a;
+          color: var(--text-main);
           word-break: break-word;
         }
 
         .copy-btn {
-          border: 1px solid #cbd5e1;
-          background: #ffffff;
-          color: #2563eb;
+          border: 1px solid var(--border);
+          background: var(--bg-card);
+          color: var(--primary);
           font-size: 9.5px;
           font-weight: 600;
           padding: 2px 7px;
@@ -1105,8 +1106,8 @@ function AuditLogsContent() {
 
         .audit-modal-footer {
           padding: 9px 14px;
-          border-top: 1px solid #e2e8f0;
-          background: #f8fafc;
+          border-top: 1px solid var(--border);
+          background: var(--bg-card-nested);
           display: flex;
           justify-content: flex-end;
           gap: 8px;
@@ -1177,6 +1178,16 @@ function AuditLogsContent() {
           color: #374151;
           border: 1px solid #e5e7eb;
         }
+
+        :global(:root.dark) :global(.badge-login) { background-color: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+        :global(:root.dark) :global(.badge-clockin) { background-color: rgba(34, 197, 94, 0.15); color: #4ade80; border-color: rgba(34, 197, 94, 0.3); }
+        :global(:root.dark) :global(.badge-danger) { background-color: rgba(248, 113, 113, 0.15); color: #f87171; border-color: rgba(248, 113, 113, 0.3); }
+        :global(:root.dark) :global(.badge-create) { background-color: rgba(59, 130, 246, 0.15); color: #60a5fa; border-color: rgba(59, 130, 246, 0.3); }
+        :global(:root.dark) :global(.badge-update) { background-color: rgba(20, 184, 166, 0.15); color: #2dd4bf; border-color: rgba(20, 184, 166, 0.3); }
+        :global(:root.dark) :global(.badge-leave) { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
+        :global(:root.dark) :global(.badge-payroll) { background-color: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.3); }
+        :global(:root.dark) :global(.badge-task) { background-color: rgba(6, 182, 212, 0.15); color: #22d3ee; border-color: rgba(6, 182, 212, 0.3); }
+        :global(:root.dark) :global(.badge-default) { background-color: rgba(148, 163, 184, 0.15); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.3); }
 
         /* ─── Mobile Responsiveness ─── */
         @media (max-width: 640px) {

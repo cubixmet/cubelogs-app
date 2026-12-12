@@ -25,17 +25,17 @@ export default function TeamMemberProjectDashboard({
         {/* Metric cards skeleton */}
         <div className="project-kpi-grid">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 18, minHeight: 90, animation: 'pulse 1.5s infinite ease-in-out' }}>
-              <div style={{ width: 80, height: 12, background: '#e2e8f0', borderRadius: 4, marginBottom: 12 }} />
-              <div style={{ width: 40, height: 24, background: '#cbd5e1', borderRadius: 4 }} />
+            <div key={i} className="project-kpi-card" style={{ minHeight: 90, animation: 'pulse 1.5s infinite ease-in-out' }}>
+              <div style={{ width: 80, height: 12, background: 'var(--bg-active)', borderRadius: 4, marginBottom: 12 }} />
+              <div style={{ width: 40, height: 24, background: 'var(--border)', borderRadius: 4 }} />
             </div>
           ))}
         </div>
         {/* Tasks skeleton */}
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 20 }}>
-          <div style={{ width: 140, height: 16, background: '#cbd5e1', borderRadius: 4, marginBottom: 16 }} />
+        <div className="project-dashboard-panel">
+          <div style={{ width: 140, height: 16, background: 'var(--border)', borderRadius: 4, marginBottom: 16 }} />
           {[1, 2, 3].map((i) => (
-            <div key={i} style={{ width: '100%', height: 50, background: '#f1f5f9', borderRadius: 6, marginBottom: 10 }} />
+            <div key={i} style={{ width: '100%', height: 50, background: 'var(--bg-card-nested)', borderRadius: 6, marginBottom: 10 }} />
           ))}
         </div>
       </div>
@@ -44,10 +44,10 @@ export default function TeamMemberProjectDashboard({
 
   if (error) {
     return (
-      <div style={{ padding: '20px 24px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 12, color: '#991b1b', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ padding: '20px 24px', background: 'var(--danger-light)', border: '1px solid var(--danger-border)', borderRadius: 12, color: 'var(--danger)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <strong style={{ display: 'block', fontSize: 15, marginBottom: 4 }}>Unable to load your task workspace</strong>
-          <span style={{ fontSize: 13, color: '#b91c1c' }}>{error}</span>
+          <span style={{ fontSize: 13, color: 'var(--danger)' }}>{error}</span>
         </div>
         <button onClick={onRetry} style={{ background: '#2563eb', color: '#fff', border: 'none', borderRadius: 6, padding: '8px 16px', fontWeight: 600, cursor: 'pointer' }}>
           Retry
@@ -158,17 +158,17 @@ export default function TeamMemberProjectDashboard({
           </div>
 
           {myTasks.length === 0 ? (
-            <div style={{ padding: '36px 16px', textAlign: 'center', background: '#f8fafc', borderRadius: 10, border: '1px dashed #cbd5e1' }}>
-              <div style={{ color: '#94a3b8', display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
+            <div style={{ padding: '36px 16px', textAlign: 'center', background: 'var(--bg-card-nested)', borderRadius: 10, border: '1px dashed var(--border)' }}>
+              <div style={{ color: 'var(--text-light)', display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
                 <CheckIcon size={32} />
               </div>
-              <h4 style={{ margin: '0 0 4px', fontSize: 14, fontWeight: 700, color: '#334155' }}>No pending tasks assigned</h4>
-              <p style={{ margin: 0, fontSize: 12, color: '#64748b' }}>You are completely caught up with your daily work items.</p>
+              <h4 style={{ margin: '0 0 4px', fontSize: 14, fontWeight: 700, color: 'var(--text-main)' }}>No pending tasks assigned</h4>
+              <p style={{ margin: 0, fontSize: 12, color: 'var(--text-light)' }}>You are completely caught up with your daily work items.</p>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {myTasks.slice(0, 5).map((t) => {
-                const priorityColor = t.priority === 'Critical' ? '#dc2626' : t.priority === 'High' ? '#ea580c' : '#475569';
+                const priorityColor = t.priority === 'Critical' ? '#dc2626' : t.priority === 'High' ? '#ea580c' : 'var(--text-secondary)';
                 const isTaskCompleted = t.status === 'Completed' || t.status_detail?.category === 'completed';
                 const taskProjectId = t.project_id || t.project || t.projectId;
                 return (
@@ -176,10 +176,10 @@ export default function TeamMemberProjectDashboard({
                     key={t.id}
                     className="project-task-item"
                     style={{
-                      border: '1px solid #e2e8f0',
+                      border: '1px solid var(--border)',
                       borderRadius: 10,
                       padding: 14,
-                      background: isTaskCompleted ? '#f8fafc' : '#ffffff',
+                      background: 'var(--bg-card-nested)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: 8
@@ -190,10 +190,10 @@ export default function TeamMemberProjectDashboard({
                         href={taskProjectId ? `/projects/${taskProjectId}/tasks?filter=my` : myTasksHref}
                         style={{ textDecoration: 'none', color: 'inherit' }}
                       >
-                        <span style={{ fontSize: 11, fontWeight: 700, color: '#2563eb', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '2px 6px', borderRadius: 4, marginRight: 6 }}>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--primary)', background: 'var(--primary-light)', border: '1px solid var(--primary-border)', padding: '2px 6px', borderRadius: 4, marginRight: 6 }}>
                           {t.task_key || `TASK-${t.id}`}
                         </span>
-                        <strong style={{ fontSize: 13, color: isTaskCompleted ? '#64748b' : '#0f172a', textDecoration: isTaskCompleted ? 'line-through' : 'none' }}>
+                        <strong style={{ fontSize: 13, color: isTaskCompleted ? 'var(--text-light)' : 'var(--text-main)', textDecoration: isTaskCompleted ? 'line-through' : 'none' }}>
                           {t.title}
                         </strong>
                       </Link>
@@ -213,7 +213,7 @@ export default function TeamMemberProjectDashboard({
                           <select
                             value={t.status_detail?.id || t.status || ''}
                             onChange={(e) => onTaskStatusChange(t.id, e.target.value)}
-                            style={{ padding: '4px 8px', fontSize: 11, borderRadius: 6, border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', fontWeight: 600, cursor: 'pointer' }}
+                            style={{ padding: '4px 8px', fontSize: 11, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-input)', color: 'var(--text-main)', fontWeight: 600, cursor: 'pointer' }}
                           >
                             {statuses.map((st) => (
                               <option key={st.id} value={st.id}>
@@ -225,7 +225,7 @@ export default function TeamMemberProjectDashboard({
 
                         <button
                           onClick={() => setLoggingTask(t)}
-                          style={{ padding: '4px 10px', fontSize: 11, borderRadius: 6, border: '1px solid #bfdbfe', background: '#eff6ff', color: '#1d4ed8', fontWeight: 600, cursor: 'pointer' }}
+                          style={{ padding: '4px 10px', fontSize: 11, borderRadius: 6, border: '1px solid var(--primary-border)', background: 'var(--primary-light)', color: 'var(--primary)', fontWeight: 600, cursor: 'pointer' }}
                         >
                           + Log Time
                         </button>
@@ -243,33 +243,33 @@ export default function TeamMemberProjectDashboard({
           {/* My Projects */}
           <div className="project-dashboard-panel">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: '#0f172a' }}>My Projects ({myProjects.length})</h3>
+              <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: 'var(--text-main)' }}>My Projects ({myProjects.length})</h3>
               <Link href="/projects" style={{ fontSize: 12, fontWeight: 600, color: '#2563eb', textDecoration: 'none' }}>
                 All Projects →
               </Link>
             </div>
 
             {myProjects.length === 0 ? (
-              <div style={{ padding: '24px 16px', textAlign: 'center', background: '#f8fafc', borderRadius: 8, border: '1px dashed #cbd5e1' }}>
-                <p style={{ margin: 0, fontSize: 12, color: '#64748b' }}>No projects assigned to your account currently.</p>
+              <div style={{ padding: '24px 16px', textAlign: 'center', background: 'var(--bg-card-nested)', borderRadius: 8, border: '1px dashed var(--border)' }}>
+                <p style={{ margin: 0, fontSize: 12, color: 'var(--text-light)' }}>No projects assigned to your account currently.</p>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {myProjects.slice(0, 4).map((p) => {
                   const progress = p.completion_percentage || 0;
                   return (
-                    <div key={p.id} style={{ padding: 12, border: '1px solid #e2e8f0', borderRadius: 8, background: '#f8fafc', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    <div key={p.id} style={{ padding: 12, border: '1px solid var(--border)', borderRadius: 8, background: 'var(--bg-card-nested)', display: 'flex', flexDirection: 'column', gap: 6 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ fontSize: 13, color: '#0f172a' }}>{p.name}</strong>
+                        <strong style={{ fontSize: 13, color: 'var(--text-main)' }}>{p.name}</strong>
                         <Link href={`/projects/${p.id}/board`} style={{ fontSize: 11, fontWeight: 600, color: '#2563eb', textDecoration: 'none' }}>
                           Board →
                         </Link>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <div style={{ flex: 1, height: 6, background: '#cbd5e1', borderRadius: 3, overflow: 'hidden' }}>
+                        <div style={{ flex: 1, height: 6, background: 'var(--bg-active)', borderRadius: 3, overflow: 'hidden' }}>
                           <div style={{ width: `${progress}%`, height: '100%', background: '#2563eb', borderRadius: 3 }} />
                         </div>
-                        <span style={{ fontSize: 11, fontWeight: 600, color: '#475569' }}>{progress}%</span>
+                        <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)' }}>{progress}%</span>
                       </div>
                     </div>
                   );
@@ -280,12 +280,12 @@ export default function TeamMemberProjectDashboard({
 
           {/* Quick Actions Shortcuts */}
           <div className="project-dashboard-panel">
-            <h3 style={{ margin: '0 0 14px', fontSize: 15, fontWeight: 700, color: '#0f172a' }}>Quick Shortcuts</h3>
+            <h3 style={{ margin: '0 0 14px', fontSize: 15, fontWeight: 700, color: 'var(--text-main)' }}>Quick Shortcuts</h3>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Link href={myTasksHref} className="project-quick-action-card" style={{ textDecoration: 'none', padding: 12, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 8, fontSize: 12, fontWeight: 600, color: '#334155', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Link href={myTasksHref} className="project-quick-action-card" style={{ textDecoration: 'none', padding: 12, background: 'var(--bg-card-nested)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <TasksIcon size={16} style={{ color: '#2563eb' }} /> My Tasks
               </Link>
-              <Link href="/projects" className="project-quick-action-card" style={{ textDecoration: 'none', padding: 12, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 8, fontSize: 12, fontWeight: 600, color: '#334155', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Link href="/projects" className="project-quick-action-card" style={{ textDecoration: 'none', padding: 12, background: 'var(--bg-card-nested)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <CheckIcon size={16} style={{ color: '#16a34a' }} /> Active Board
               </Link>
             </div>
@@ -296,14 +296,14 @@ export default function TeamMemberProjectDashboard({
       {/* Log Time Modal */}
       {loggingTask && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(15, 23, 42, 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, padding: 16 }}>
-          <div className="custom-modal-card" style={{ background: '#ffffff', borderRadius: 12, width: '100%', maxWidth: 420, padding: 24, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}>
-            <h3 style={{ margin: '0 0 6px', fontSize: 17, fontWeight: 700, color: '#0f172a' }}>Log Work Hours</h3>
-            <p style={{ margin: '0 0 16px', fontSize: 12, color: '#64748b' }}>
+          <div className="custom-modal-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, width: '100%', maxWidth: 420, padding: 24, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.1)' }}>
+            <h3 style={{ margin: '0 0 6px', fontSize: 17, fontWeight: 700, color: 'var(--text-main)' }}>Log Work Hours</h3>
+            <p style={{ margin: '0 0 16px', fontSize: 12, color: 'var(--text-light)' }}>
               Logging hours to task: <strong>{loggingTask.task_key || loggingTask.title}</strong>
             </p>
             <form onSubmit={handleModalSubmit}>
               <div style={{ marginBottom: 18 }}>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#334155', marginBottom: 6 }}>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>
                   Hours to Add:
                 </label>
                 <input
@@ -313,12 +313,12 @@ export default function TeamMemberProjectDashboard({
                   max="24"
                   value={hoursToLog}
                   onChange={(e) => setHoursToLog(e.target.value)}
-                  style={{ width: '100%', padding: '8px 12px', fontSize: 14, borderRadius: 6, border: '1px solid #cbd5e1' }}
+                  style={{ width: '100%', padding: '8px 12px', fontSize: 14, borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-input)', color: 'var(--text-main)' }}
                   required
                 />
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-                <button type="button" onClick={() => setLoggingTask(null)} style={{ padding: '8px 16px', borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', color: '#475569', cursor: 'pointer' }}>Cancel</button>
+                <button type="button" onClick={() => setLoggingTask(null)} style={{ padding: '8px 16px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--bg-card-nested)', color: 'var(--text-secondary)', cursor: 'pointer' }}>Cancel</button>
                 <button type="submit" disabled={submittingLog} style={{ padding: '8px 18px', borderRadius: 6, border: 'none', background: '#2563eb', color: '#fff', fontWeight: 600, cursor: 'pointer' }}>{submittingLog ? 'Saving...' : 'Save Log'}</button>
               </div>
             </form>

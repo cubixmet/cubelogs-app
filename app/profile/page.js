@@ -748,20 +748,20 @@ export default function PersonalProfile() {
             style={{
               maxHeight: 'clamp(360px, 48vh, 480px)',
               overflowY: 'auto',
-              border: '1px solid #e2e8f0',
+              border: '1px solid var(--border)',
               borderRadius: '8px',
               position: 'relative',
               scrollbarWidth: 'thin'
             }}
           >
             <table className="data-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0 }}>
-              <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#ffffff' }}>
+              <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card)' }}>
                 <tr>
-                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Date</th>
-                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Clock-In Time</th>
-                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Clock-Out Time</th>
-                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Net Work Duration</th>
-                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Compliance Status</th>
+                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Date</th>
+                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Clock-In Time</th>
+                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Clock-Out Time</th>
+                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Net Work Duration</th>
+                  <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Compliance Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -831,7 +831,7 @@ export default function PersonalProfile() {
               Loading your issued payslips...
             </div>
           ) : payslipError ? (
-            <div style={{ textAlign: 'center', padding: '24px', color: '#dc2626', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px' }}>
+            <div style={{ textAlign: 'center', padding: '24px', color: 'var(--danger)', background: 'var(--danger-light)', border: '1px solid var(--danger-border)', borderRadius: '8px' }}>
               <p style={{ margin: '0 0 10px 0' }}>{payslipError}</p>
               <button type="button" className="btn btn-secondary btn-sm" onClick={fetchMyPayslips}>Retry</button>
             </div>
@@ -863,7 +863,7 @@ export default function PersonalProfile() {
                       <td style={{ padding: '14px', fontFamily: 'monospace', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
                         {ps.payslip_number}
                       </td>
-                      <td style={{ padding: '14px', fontWeight: '800', color: '#166534' }}>
+                      <td style={{ padding: '14px', fontWeight: '800', color: 'var(--success)' }}>
                         {formatCurrency(ps.net_payable, ps.currency)}
                       </td>
                       <td style={{ padding: '14px' }}>
@@ -964,7 +964,7 @@ export default function PersonalProfile() {
           padding: 22px 20px;
           text-align: center;
           box-sizing: border-box;
-          background: white;
+          background: var(--bg-card);
           border-radius: var(--radius-md);
           border: 1px solid var(--border);
           box-shadow: var(--shadow-sm);
@@ -996,7 +996,7 @@ export default function PersonalProfile() {
           font-size: 1.85rem;
           font-family: var(--font-heading);
           box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
-          border: 3px solid white;
+          border: 3px solid var(--bg-card);
           overflow: hidden;
         }
 
@@ -1076,7 +1076,7 @@ export default function PersonalProfile() {
         }
 
         .metric-card {
-          background: white;
+          background: var(--bg-card);
           border-radius: var(--radius-md);
           border: 1px solid var(--border);
           padding: 14px 16px;
@@ -1123,7 +1123,7 @@ export default function PersonalProfile() {
           flex-direction: column;
           justify-content: center;
           padding: 20px 22px;
-          background: white;
+          background: var(--bg-card);
           border-radius: var(--radius-md);
           border: 1px solid var(--border);
           box-shadow: var(--shadow-sm);
@@ -1183,8 +1183,8 @@ export default function PersonalProfile() {
           align-items: center;
           gap: 6px;
           padding: 4px 10px;
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card-nested);
+          border: 1px solid var(--border);
           border-radius: 6px;
           font-size: 0.77rem;
           font-weight: 600;
@@ -1209,8 +1209,8 @@ export default function PersonalProfile() {
         }
 
         .permission-chip.more-chip:hover {
-          background: #dbeafe;
-          border-color: #2563eb;
+          background: var(--primary-light);
+          border-color: var(--primary);
         }
 
         .no-permissions-text {
@@ -1233,8 +1233,8 @@ export default function PersonalProfile() {
           display: inline-flex;
           align-items: center;
           gap: 7px;
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card-nested);
+          border: 1px solid var(--border);
           padding: 5px 12px;
           border-radius: 20px;
           font-size: 0.78rem;
@@ -1277,7 +1277,7 @@ export default function PersonalProfile() {
 
         .permissions-checklist-matrix.locked .matrix-item.disabled {
           opacity: 0.5;
-          background-color: #f8fafc;
+          background-color: var(--bg-card-nested);
         }
 
         .permissions-checklist-matrix.locked .matrix-item.active {

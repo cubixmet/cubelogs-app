@@ -4,6 +4,7 @@ import React from 'react';
 import {
   getAttendanceStatusConfig,
   formatWorkedDuration,
+  getLogWorkedMinutes,
   VERIFICATION_ICONS
 } from './attendanceStatusConfig';
 
@@ -34,12 +35,12 @@ function AttendanceDayCell({
   const statusCfg = getAttendanceStatusConfig(statusKey);
   const StatusIcon = statusCfg.icon;
 
-  // Resolve worked duration in minutes/seconds
+  // Resolve worked duration in minutes (summary.worked_minutes is minutes; log.totalDuration is seconds)
   let workedMinutes = 0;
   if (summary && summary.worked_minutes !== undefined) {
     workedMinutes = summary.worked_minutes;
-  } else if (log && log.totalDuration) {
-    workedMinutes = log.totalDuration;
+  } else if (log) {
+    workedMinutes = getLogWorkedMinutes(log);
   }
   const formattedDuration = formatWorkedDuration(workedMinutes);
 

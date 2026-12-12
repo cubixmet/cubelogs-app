@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import {
   getAttendanceStatusConfig,
   formatWorkedDuration,
+  getLogWorkedMinutes,
   VERIFICATION_ICONS
 } from './attendanceStatusConfig';
 import { CloseIcon, ClockIcon, LocationIcon, CameraIcon, ShieldIcon } from '../../Icons';
@@ -55,24 +56,27 @@ export default function AttendanceDayDrawer({
     let isMounted = true;
     setLoadingLog(true);
 
-    apiFetch(`/attendance/?employee=${employeeId}&date=${dateISO}`)
-      ? apiFetch(`/attendance/?employee=${employeeId}&date=${dateISO}`)
-          .then(data => {
-            if (!isMounted) return;
-            const list = Array.isArray(data) ? data : (data?.results || []);
-            if (list.length > 0) {
-              setLazyLog(list[0]);
-            } else {
-              setLazyLog(null);
-            }
-          })
-          .catch(() => {
-            if (isMounted) setLazyLog(null);
-          })
-          .finally(() => {
-            if (isMounted) setLoadingLog(false);
-          })
-      : setLoadingLog(false);
+    const req = apiFetch(`/attendance/?employee=${employeeId}&date=${dateISO}`);
+    if (req && typeof req.then === 'function') {
+      req
+        .then(data => {
+          if (!isMounted) return;
+          const list = Array.isArray(data) ? data : (data?.results || []);
+          if (list.length > 0) {
+            setLazyLog(list[0]);
+          } else {
+            setLazyLog(null);
+          }
+        })
+        .catch(() => {
+          if (isMounted) setLazyLog(null);
+        })
+        .finally(() => {
+          if (isMounted) setLoadingLog(false);
+        });
+    } else {
+      setLoadingLog(false);
+    }
 
     return () => {
       isMounted = false;
@@ -106,7 +110,7 @@ export default function AttendanceDayDrawer({
     day: 'numeric'
   });
 
-  const workedMinutes = summary?.worked_minutes !== undefined ? summary.worked_minutes : (logData?.totalDuration || 0);
+  const workedMinutes = summary?.worked_minutes !== undefined ? summary.worked_minutes : getLogWorkedMinutes(logData);
   const durationText = formatWorkedDuration(workedMinutes);
 
   const formatTime = (isoOrTime) => {

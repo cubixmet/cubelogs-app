@@ -223,9 +223,9 @@ export default function ProjectTasksPage() {
               data-active-blue={isActive ? 'true' : 'false'}
               style={{
                 padding: '6px 14px', borderRadius: 8, fontSize: 12, fontWeight: isActive ? 700 : 600,
-                whiteSpace: 'nowrap', border: isActive ? 'none' : '1px solid #cbd5e1',
-                background: isActive ? 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)' : '#ffffff',
-                color: isActive ? '#ffffff !important' : '#475569',
+                whiteSpace: 'nowrap', border: isActive ? 'none' : '1px solid var(--border)',
+                background: isActive ? 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)' : 'var(--bg-card)',
+                color: isActive ? '#ffffff !important' : 'var(--text-secondary)',
                 boxShadow: isActive ? '0 2px 8px rgba(37,99,255,0.25)' : 'none',
                 cursor: 'pointer', transition: 'all 0.15s ease', flexShrink: 0, minHeight: 36
               }}
@@ -238,9 +238,9 @@ export default function ProjectTasksPage() {
 
       {/* ── 4. KPI METRICS BAR ── */}
       <div className="project-kpi-grid" style={{ display: 'grid', gap: 10 }}>
-        <div className="project-kpi-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '10px 14px' }}>
-          <div style={{ fontSize: 11.5, color: '#64748b', fontWeight: 600 }}>Total Tasks</div>
-          <div style={{ fontSize: 18, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>{kpis.total}</div>
+        <div className="project-kpi-card" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 12, padding: '10px 14px' }}>
+          <div style={{ fontSize: 11.5, color: 'var(--text-muted)', fontWeight: 600 }}>Total Tasks</div>
+          <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-main)', marginTop: 2 }}>{kpis.total}</div>
         </div>
 
         <div className="project-kpi-card" style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: '10px 14px' }}>

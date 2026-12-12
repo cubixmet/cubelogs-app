@@ -1692,7 +1692,7 @@ function LeavesContent() {
           display: flex;
           align-items: center;
           gap: 8px;
-          background: #f1f5f9;
+          background: var(--bg-card-nested);
           padding: 5px;
           border-radius: var(--radius-lg, 12px);
           border: 1px solid var(--border, #e2e8f0);
@@ -1821,15 +1821,15 @@ function LeavesContent() {
           border-color: var(--primary) !important;
         }
         .kpi-active.pending {
-          background: #fef3c7 !important;
+          background: var(--warning-light) !important;
           border-color: #f59e0b !important;
         }
         .kpi-active.approved {
-          background: #ecfdf5 !important;
+          background: var(--success-light) !important;
           border-color: #10b981 !important;
         }
         .kpi-active.rejected {
-          background: #fef2f2 !important;
+          background: var(--danger-light) !important;
           border-color: #ef4444 !important;
         }
 
@@ -1869,19 +1869,19 @@ function LeavesContent() {
           font-size: 0.68rem;
         }
         .kpi-badge.pending {
-          background: #fef3c7;
-          color: #b45309;
-          border: 1px solid #fde68a;
+          background: var(--warning-light);
+          color: var(--warning);
+          border: 1px solid rgba(245, 158, 11, 0.35);
         }
         .kpi-badge.approved {
-          background: #d1fae5;
-          color: #065f46;
-          border: 1px solid #a7f3d0;
+          background: var(--success-light);
+          color: var(--success);
+          border: 1px solid rgba(16, 185, 129, 0.35);
         }
         .kpi-badge.rejected {
-          background: #fee2e2;
-          color: #991b1b;
-          border: 1px solid #fecaca;
+          background: var(--danger-light);
+          color: var(--danger);
+          border: 1px solid var(--danger-border);
         }
 
         .leaves-filter-toolbar {
@@ -1952,7 +1952,7 @@ function LeavesContent() {
           padding: 12px 16px;
           border: 1px solid var(--border);
           border-radius: var(--radius-md);
-          background-color: white;
+          background-color: var(--bg-input);
           color: var(--text-main);
           font-size: 0.9rem;
           font-weight: 500;
@@ -1967,7 +1967,7 @@ function LeavesContent() {
 
         .dropdown-toggle-btn:hover {
           border-color: var(--primary-border);
-          background-color: #f8fafc;
+          background-color: var(--bg-hover);
         }
 
         .dropdown-options-list {
@@ -1976,10 +1976,10 @@ function LeavesContent() {
           left: 0;
           right: 0;
           z-index: 100;
-          background: white;
-          border: 1.5px solid #cbd5e1;
+          background: var(--bg-card);
+          border: 1.5px solid var(--border);
           border-radius: var(--radius-md);
-          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+          box-shadow: var(--shadow-lg);
           margin-top: 6px;
           padding: 6px 0;
           list-style: none;
@@ -1997,7 +1997,7 @@ function LeavesContent() {
           font-size: 0.88rem;
           transition: var(--transition-fast);
           position: relative;
-          border-bottom: 1px solid #f1f5f9;
+          border-bottom: 1px solid var(--border);
         }
 
         .dropdown-option-item:last-child {
@@ -2020,7 +2020,7 @@ function LeavesContent() {
         .dropdown-option-item.exhausted {
           opacity: 0.55;
           cursor: not-allowed;
-          background-color: #f8fafc;
+          background-color: var(--bg-card-nested);
         }
 
         .option-name {
@@ -2155,12 +2155,12 @@ function LeavesContent() {
 
         /* Standard Month Navigation Hub */
         .standard-month-navigator {
-          background: #ffffff;
-          border: 1px solid var(--border, #e2e8f0);
+          background: var(--bg-card);
+          border: 1px solid var(--border);
           border-radius: 12px;
           padding: 12px 14px;
           margin-bottom: 16px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+          box-shadow: var(--shadow-sm);
           display: flex;
           flex-direction: column;
           gap: 10px;
@@ -2179,9 +2179,9 @@ function LeavesContent() {
           gap: 5px;
           padding: 6px 12px;
           border-radius: 8px;
-          background: #ffffff;
-          border: 1px solid #cbd5e1;
-          color: #1e293b !important;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          color: var(--text-main) !important;
           font-size: 0.78rem;
           font-weight: 600;
           cursor: pointer;
@@ -2190,16 +2190,16 @@ function LeavesContent() {
         }
 
         .smn-nav-btn:hover:not(:disabled) {
-          background: #f1f5f9;
-          border-color: #94a3b8;
-          color: #0f172a !important;
+          background: var(--bg-hover);
+          border-color: var(--primary-border);
+          color: var(--text-main) !important;
         }
 
         .smn-nav-btn:disabled {
           opacity: 0.35;
           cursor: not-allowed;
-          border-color: #e2e8f0;
-          color: #94a3b8 !important;
+          border-color: var(--border);
+          color: var(--text-light) !important;
         }
 
         .smn-current-info {
@@ -2216,14 +2216,14 @@ function LeavesContent() {
           gap: 6px;
           font-size: 1rem;
           font-weight: 700;
-          color: #0f172a;
+          color: var(--text-main);
           letter-spacing: -0.01em;
         }
 
         .smn-badge {
-          background: rgba(37, 99, 235, 0.1);
-          color: #2563eb !important;
-          border: 1px solid rgba(37, 99, 235, 0.2);
+          background: var(--primary-light);
+          color: var(--primary) !important;
+          border: 1px solid var(--primary-border);
           font-size: 0.72rem;
           font-weight: 700;
           padding: 2px 8px;
@@ -2251,9 +2251,9 @@ function LeavesContent() {
           gap: 6px;
           padding: 6px 12px;
           border-radius: 9999px;
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
-          color: #475569 !important;
+          background: var(--bg-card-nested);
+          border: 1px solid var(--border);
+          color: var(--text-secondary) !important;
           font-size: 0.78rem;
           font-weight: 600;
           cursor: pointer;
@@ -2263,9 +2263,9 @@ function LeavesContent() {
         }
 
         .smn-pill:hover:not(.active) {
-          background: #f1f5f9;
-          border-color: #cbd5e1;
-          color: #0f172a !important;
+          background: var(--bg-hover);
+          border-color: var(--primary-border);
+          color: var(--text-main) !important;
         }
 
         /* Active Pill: Straight Solid Royal Blue with White Letters */
@@ -2283,8 +2283,8 @@ function LeavesContent() {
 
         .smn-pill-count {
           font-size: 0.7rem;
-          background: #e2e8f0;
-          color: #475569;
+          background: var(--bg-active);
+          color: var(--text-secondary);
           padding: 1px 6px;
           border-radius: 9999px;
           font-weight: 700;
@@ -2347,15 +2347,15 @@ function LeavesContent() {
           .option-balance {
             font-size: 0.74rem;
             color: var(--text-muted, #64748b);
-            background: #f1f5f9;
+            background: var(--bg-card-nested);
             padding: 2px 8px;
             border-radius: 4px;
             display: inline-block;
             font-weight: 600;
           }
           .option-balance.zero {
-            background: #fee2e2;
-            color: #dc2626;
+            background: var(--danger-light);
+            color: var(--danger);
           }
           .exhausted-tooltip {
             position: static;

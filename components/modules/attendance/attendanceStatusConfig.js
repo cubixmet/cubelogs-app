@@ -180,29 +180,45 @@ export const VERIFICATION_ICONS = {
 };
 
 /**
- * Safely formats worked duration in minutes or seconds to "Xh Ym" string.
+ * Converts an AttendanceLog's `totalDuration` (stored in seconds) or clockIn/clockOut pair
+ * into whole worked minutes.
+ */
+export function getLogWorkedMinutes(log) {
+  if (!log) return 0;
+
+  if (log.worked_minutes !== undefined && log.worked_minutes !== null && !Number.isNaN(Number(log.worked_minutes))) {
+    return Math.max(0, Math.floor(Number(log.worked_minutes)));
+  }
+
+  if (log.totalDuration !== undefined && log.totalDuration !== null && log.totalDuration !== '') {
+    const secs = Number(log.totalDuration);
+    if (!Number.isNaN(secs) && secs > 0) {
+      return Math.floor(secs / 60);
+    }
+  }
+
+  if (log.clockIn && log.clockOut) {
+    const inMs = new Date(log.clockIn).getTime();
+    const outMs = new Date(log.clockOut).getTime();
+    if (!Number.isNaN(inMs) && !Number.isNaN(outMs) && outMs > inMs) {
+      return Math.floor((outMs - inMs) / 60000);
+    }
+  }
+
+  return 0;
+}
+
+/**
+ * Safely formats worked duration in minutes to "Xh Ym" string.
  * Defends against null, undefined, NaN, and invalid inputs.
  */
 export function formatWorkedDuration(val) {
   if (val === null || val === undefined || val === '') return '—';
-  
-  let totalMinutes = 0;
-  if (typeof val === 'number') {
-    if (isNaN(val)) return '—';
-    totalMinutes = val;
-  } else if (typeof val === 'string') {
-    const parsed = parseInt(val, 10);
-    if (isNaN(parsed)) return '—';
-    // If input is large (>1440), assume it's seconds (from log.totalDuration)
-    if (parsed > 1440) {
-      totalMinutes = Math.floor(parsed / 60);
-    } else {
-      totalMinutes = parsed;
-    }
-  } else {
-    return '—';
-  }
 
+  const parsed = typeof val === 'number' ? val : Number(val);
+  if (Number.isNaN(parsed)) return '—';
+
+  const totalMinutes = Math.floor(parsed);
   if (totalMinutes <= 0) return '—';
   const hrs = Math.floor(totalMinutes / 60);
   const mins = totalMinutes % 60;

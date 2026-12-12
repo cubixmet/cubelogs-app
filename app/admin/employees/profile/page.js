@@ -1253,22 +1253,22 @@ function EmployeeProfileContent() {
                 style={{
                   maxHeight: 'clamp(360px, 48vh, 480px)',
                   overflowY: 'auto',
-                  border: '1px solid #e2e8f0',
+                  border: '1px solid var(--border)',
                   borderRadius: '8px',
                   position: 'relative',
                   scrollbarWidth: 'thin'
                 }}
               >
                 <table className="data-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0 }}>
-                  <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: '#ffffff' }}>
+                  <thead style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card)' }}>
                     <tr>
-                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Date</th>
-                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Clock-In Time</th>
-                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Clock-Out Time</th>
-                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Net Work Duration</th>
-                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Compliance Status</th>
+                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Date</th>
+                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Clock-In Time</th>
+                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Clock-Out Time</th>
+                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Net Work Duration</th>
+                      <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Compliance Status</th>
                       {hasPermission('attendance:admin') && (
-                        <th style={{ position: 'sticky', top: 0, zIndex: 10, background: '#f8fafc', borderBottom: '1px solid #cbd5e1' }}>Actions / Override</th>
+                        <th style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>Actions / Override</th>
                       )}
                     </tr>
                   </thead>
@@ -1999,15 +1999,15 @@ function EmployeeProfileContent() {
         }
 
         .fullwidth-nav-btn:hover {
-          background-color: #eff6ff;
-          border-color: #93c5fd;
-          color: #1d4ed8;
+          background-color: var(--primary-light);
+          border-color: var(--primary-border);
+          color: var(--primary);
           transform: translateY(-1px);
         }
 
         .fullwidth-nav-btn:hover :global(svg) {
-          color: #1d4ed8;
-          stroke: #1d4ed8;
+          color: var(--primary);
+          stroke: var(--primary);
         }
 
         .fullwidth-nav-btn span,
@@ -2355,18 +2355,18 @@ function EmployeeProfileContent() {
             align-items: center;
             gap: 6px;
             padding: 7px 12px;
-            background: #eff6ff;
-            color: #1e40af;
-            border: 1px solid #bfdbfe;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
             border-radius: 9999px;
             font-size: 0.76rem;
             white-space: nowrap;
             flex-shrink: 0;
           }
-          :root.dark .mobile-metric-chip {
-            background: #0f172a;
-            color: #93c5fd;
-            border-color: #334155;
+          :global(:root.dark) .mobile-metric-chip {
+            background: var(--bg-card-nested);
+            color: var(--primary);
+            border-color: var(--border);
           }
           .modal-filters-row {
             flex-direction: column;
@@ -2421,7 +2421,7 @@ export default function EmployeeProfile() {
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            background: var(--bg-app);
             font-family: var(--font-sans);
           }
           .spinner {
@@ -2434,7 +2434,7 @@ export default function EmployeeProfile() {
             margin-bottom: 16px;
           }
           .loading-text {
-            color: var(--primary-dark);
+            color: var(--text-main);
             font-weight: 600;
             font-size: 1.1rem;
           }

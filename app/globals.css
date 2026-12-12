@@ -34,6 +34,19 @@
   --text-secondary: #475569;
   --text-disabled: #94a3b8;
 
+  /* Compatibility theme aliases used across pages/components */
+  --card-bg: #ffffff;
+  --table-bg: #f8fafc;
+  --input-bg: #ffffff;
+  --surface-card: #ffffff;
+  --surface-elevated: #f8fafc;
+  --surface-hover: #f8fafc;
+  --bg-hover: #f8fafc;
+  --bg-subtle: #f8fafc;
+  --border-light: #f1f5f9;
+  --text: #0f172a;
+  --danger-border: #fecaca;
+
   /* State Colors - Strictly Blue and White Theme-Blended */
   --success: #2563eb;
   --success-light: #eff6ff;
@@ -89,6 +102,19 @@
   --bg-input: #0f172a;
   --bg-toolbar: #1e293b;
   --bg-active: #334155;
+
+  /* Compatibility theme aliases for Dark Mode */
+  --card-bg: #1e293b;
+  --table-bg: #0f172a;
+  --input-bg: #0f172a;
+  --surface-card: #1e293b;
+  --surface-elevated: #0f172a;
+  --surface-hover: #334155;
+  --bg-hover: #334155;
+  --bg-subtle: #0f172a;
+  --border-light: #334155;
+  --text: #f8fafc;
+  --danger-border: rgba(248, 113, 113, 0.35);
 
   --primary-dark: #020617;
   /* very deep slate */
@@ -895,6 +921,16 @@
 .legend-item.legend-pending { background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b; }
 .legend-item.legend-review { background: #ffedd5; border: 1px solid #fdba74; color: #ea580c; }
 
+:root.dark .legend-item.legend-present { background: rgba(22, 163, 74, 0.18); border-color: rgba(34, 197, 94, 0.35); color: #4ade80; }
+:root.dark .legend-item.legend-absent { background: rgba(220, 38, 38, 0.18); border-color: rgba(248, 113, 113, 0.35); color: #f87171; }
+:root.dark .legend-item.legend-late { background: rgba(202, 138, 4, 0.18); border-color: rgba(251, 191, 36, 0.35); color: #fbbf24; }
+:root.dark .legend-item.legend-half { background: rgba(99, 102, 241, 0.2); border-color: rgba(129, 140, 248, 0.35); color: #a5b4fc; }
+:root.dark .legend-item.legend-leave { background: rgba(147, 51, 234, 0.2); border-color: rgba(192, 132, 252, 0.35); color: #c084fc; }
+:root.dark .legend-item.legend-holiday { background: rgba(234, 88, 12, 0.2); border-color: rgba(251, 146, 60, 0.35); color: #fb923c; }
+:root.dark .legend-item.legend-off { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+:root.dark .legend-item.legend-pending { background: #0f172a; border-color: #334155; color: #94a3b8; }
+:root.dark .legend-item.legend-review { background: rgba(234, 88, 12, 0.2); border-color: rgba(251, 146, 60, 0.35); color: #fb923c; }
+
 /* Calendar Grid Header & Grid Geometry */
 .shared-calendar-grid-header {
   display: grid;
@@ -1424,6 +1460,38 @@ button[data-active-blue="true"] * {
   stroke: #1d4ed8 !important;
 }
 
+:root.dark .inactive-blue-pill,
+:root.dark .tab-link:not(.active),
+:root.dark .module-tab-pill:not(.active) {
+  background: var(--bg-card-nested) !important;
+  background-color: var(--bg-card-nested) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+
+:root.dark .inactive-blue-pill *,
+:root.dark .tab-link:not(.active) *,
+:root.dark .module-tab-pill:not(.active) * {
+  color: var(--text-secondary) !important;
+  stroke: var(--text-secondary) !important;
+}
+
+:root.dark .inactive-blue-pill:hover,
+:root.dark .tab-link:not(.active):hover,
+:root.dark .module-tab-pill:not(.active):hover {
+  background: var(--bg-hover) !important;
+  background-color: var(--bg-hover) !important;
+  border-color: var(--primary) !important;
+  color: #60a5fa !important;
+}
+
+:root.dark .inactive-blue-pill:hover *,
+:root.dark .tab-link:not(.active):hover *,
+:root.dark .module-tab-pill:not(.active):hover * {
+  color: #60a5fa !important;
+  stroke: #60a5fa !important;
+}
+
 
 
 
@@ -1583,6 +1651,25 @@ h5 {
   color: #1e293b;
   border-color: #94a3b8;
   transform: translateY(-1px);
+}
+
+:root.dark .btn-secondary {
+  background-color: var(--bg-card-nested) !important;
+  background: var(--bg-card-nested) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border) !important;
+}
+
+:root.dark .btn-secondary svg {
+  color: var(--text-secondary) !important;
+  stroke: var(--text-secondary) !important;
+}
+
+:root.dark .btn-secondary:hover {
+  background-color: var(--bg-hover) !important;
+  background: var(--bg-hover) !important;
+  color: var(--text-main) !important;
+  border-color: var(--text-light) !important;
 }
 
 .btn-danger {
@@ -4820,26 +4907,231 @@ div.cm-dialog-box button {
   color: #f8fafc !important; 
 }
 
-/* ── General white inline-bg catch for ALL elements ── */
-:root.dark [style*="background: #ffffff"] { background: #1e293b !important; border-color: #334155 !important; }
-:root.dark [style*="background: #f8fafc"] { background: #0f172a !important; }
-:root.dark [style*="background: #f1f5f9"] { background: #1e293b !important; }
-:root.dark [style*="background: #eff6ff"] { background: rgba(37,99,235,0.12) !important; border-color: rgba(59,130,246,0.2) !important; }
-:root.dark [style*="background: #e2e8f0"] { background: #334155 !important; }
-/* Protect colored gradient buttons (primary blue, green success) */
-:root.dark [style*="background: linear-gradient"] { background: revert !important; }
-:root.dark [style*="background: linear-gradient(135deg"] { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important; }
-/* Protect status-colored badges (red, yellow, green, purple) */
-:root.dark [style*="background: #dcfce7"] { background: rgba(22,163,74,0.15) !important; }
-:root.dark [style*="background: #fef3c7"] { background: rgba(202,138,4,0.15) !important; }
-:root.dark [style*="background: #f3e8ff"] { background: rgba(126,34,206,0.15) !important; }
-:root.dark [style*="background: #fef2f2"] { background: rgba(220,38,38,0.15) !important; }
+/* ── Loading / Error full-screen wrappers ── */
+:root.dark .loading-container {
+  background: var(--bg-app) !important;
+}
+:root.dark .loading-container .loading-text {
+  color: var(--text-main) !important;
+}
 
-/* ── Hardcoded dark text on dark bg fix ── */
-:root.dark [style*="color: #0f172a"] { color: #f8fafc !important; }
-:root.dark [style*="color: #1e293b"] { color: #f1f5f9 !important; }
-:root.dark [style*="color: #334155"] { color: #cbd5e1 !important; }
-:root.dark [style*="color: #475569"] { color: #94a3b8 !important; }
+/* ── General white inline-bg catch for ALL elements (hex + browser-serialized rgb) ── */
+:root.dark [style*="background: #ffffff"],
+:root.dark [style*="background: #fff"],
+:root.dark [style*="background-color: #ffffff"],
+:root.dark [style*="background-color: #fff"],
+:root.dark [style*="background: rgb(255, 255, 255)"],
+:root.dark [style*="background-color: rgb(255, 255, 255)"],
+:root.dark [style*="background: rgba(255, 255, 255"],
+:root.dark [style*="background-color: rgba(255, 255, 255"],
+:root.dark [style*="background: white"],
+:root.dark [style*="background-color: white"] {
+  background: #1e293b !important;
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+:root.dark [style*="background: #f8fafc"],
+:root.dark [style*="background-color: #f8fafc"],
+:root.dark [style*="background: rgb(248, 250, 252)"],
+:root.dark [style*="background-color: rgb(248, 250, 252)"],
+:root.dark [style*="background: #f9fafb"],
+:root.dark [style*="background: rgb(249, 250, 251)"],
+:root.dark [style*="background-color: rgb(249, 250, 251)"],
+:root.dark [style*="background: #f0f4f8"],
+:root.dark [style*="background: rgb(240, 244, 248)"],
+:root.dark [style*="background-color: rgb(240, 244, 248)"] {
+  background: #0f172a !important;
+  background-color: #0f172a !important;
+}
+:root.dark [style*="background: #f1f5f9"],
+:root.dark [style*="background-color: #f1f5f9"],
+:root.dark [style*="background: rgb(241, 245, 249)"],
+:root.dark [style*="background-color: rgb(241, 245, 249)"],
+:root.dark [style*="background: #f3f4f6"],
+:root.dark [style*="background: rgb(243, 244, 246)"],
+:root.dark [style*="background-color: rgb(243, 244, 246)"] {
+  background: #1e293b !important;
+  background-color: #1e293b !important;
+}
+:root.dark [style*="background: #eff6ff"],
+:root.dark [style*="background-color: #eff6ff"],
+:root.dark [style*="background: rgb(239, 246, 255)"],
+:root.dark [style*="background-color: rgb(239, 246, 255)"],
+:root.dark [style*="background: #f0f7ff"],
+:root.dark [style*="background: rgb(240, 247, 255)"],
+:root.dark [style*="background-color: rgb(240, 247, 255)"],
+:root.dark [style*="background: #f0f9ff"],
+:root.dark [style*="background: rgb(240, 249, 255)"],
+:root.dark [style*="background-color: rgb(240, 249, 255)"] {
+  background: rgba(37, 99, 235, 0.15) !important;
+  background-color: rgba(37, 99, 235, 0.15) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+:root.dark [style*="background: #e2e8f0"],
+:root.dark [style*="background: rgb(226, 232, 240)"],
+:root.dark [style*="background-color: rgb(226, 232, 240)"],
+:root.dark [style*="background: #cbd5e1"],
+:root.dark [style*="background: rgb(203, 213, 225)"],
+:root.dark [style*="background-color: rgb(203, 213, 225)"] {
+  background: #334155 !important;
+  background-color: #334155 !important;
+}
+/* Darken light card/alert gradients while preserving primary blue gradients */
+:root.dark [style*="linear-gradient"][style*="rgb(240, 253, 244)"] { background: rgba(22, 163, 74, 0.16) !important; border-color: rgba(34, 197, 94, 0.35) !important; }
+:root.dark [style*="linear-gradient"][style*="rgb(239, 246, 255)"] { background: rgba(37, 99, 235, 0.15) !important; border-color: rgba(59, 130, 246, 0.3) !important; }
+:root.dark [style*="linear-gradient"][style*="rgb(255, 255, 255)"]:not([style*="rgb(59, 130, 246)"]):not([style*="rgb(37, 99, 235)"]) { background: #1e293b !important; border-color: #334155 !important; }
+/* Protect status-colored badges (red, yellow, green, purple, orange, blue) */
+:root.dark [style*="background: #dcfce7"],
+:root.dark [style*="background: rgb(220, 252, 231)"],
+:root.dark [style*="background-color: rgb(220, 252, 231)"],
+:root.dark [style*="background: #f0fdf4"],
+:root.dark [style*="background: rgb(240, 253, 244)"],
+:root.dark [style*="background-color: rgb(240, 253, 244)"],
+:root.dark [style*="background: #ecfdf5"],
+:root.dark [style*="background: rgb(236, 253, 245)"],
+:root.dark [style*="background-color: rgb(236, 253, 245)"],
+:root.dark [style*="background: #f0fdfa"],
+:root.dark [style*="background: rgb(240, 253, 250)"],
+:root.dark [style*="background-color: rgb(240, 253, 250)"] { background: rgba(22,163,74,0.16) !important; background-color: rgba(22,163,74,0.16) !important; border-color: rgba(34,197,94,0.3) !important; }
+:root.dark [style*="background: #fef3c7"],
+:root.dark [style*="background: rgb(254, 243, 199)"],
+:root.dark [style*="background-color: rgb(254, 243, 199)"],
+:root.dark [style*="background: #fffbeb"],
+:root.dark [style*="background: rgb(255, 251, 235)"],
+:root.dark [style*="background-color: rgb(255, 251, 235)"],
+:root.dark [style*="background: #fff7ed"],
+:root.dark [style*="background: rgb(255, 247, 237)"],
+:root.dark [style*="background-color: rgb(255, 247, 237)"],
+:root.dark [style*="background: #ffedd5"],
+:root.dark [style*="background: rgb(255, 237, 213)"],
+:root.dark [style*="background-color: rgb(255, 237, 213)"] { background: rgba(202,138,4,0.16) !important; background-color: rgba(202,138,4,0.16) !important; border-color: rgba(234,179,8,0.3) !important; }
+:root.dark [style*="background: #f3e8ff"],
+:root.dark [style*="background: rgb(243, 232, 255)"],
+:root.dark [style*="background-color: rgb(243, 232, 255)"],
+:root.dark [style*="background: #faf5ff"],
+:root.dark [style*="background: rgb(250, 245, 255)"],
+:root.dark [style*="background-color: rgb(250, 245, 255)"],
+:root.dark [style*="background: #f5f3ff"],
+:root.dark [style*="background: rgb(245, 243, 255)"],
+:root.dark [style*="background-color: rgb(245, 243, 255)"],
+:root.dark [style*="background: #ede9fe"],
+:root.dark [style*="background: rgb(237, 233, 254)"],
+:root.dark [style*="background-color: rgb(237, 233, 254)"] { background: rgba(126,34,206,0.16) !important; background-color: rgba(126,34,206,0.16) !important; border-color: rgba(168,85,247,0.3) !important; }
+:root.dark [style*="background: #fef2f2"],
+:root.dark [style*="background: rgb(254, 242, 242)"],
+:root.dark [style*="background-color: rgb(254, 242, 242)"],
+:root.dark [style*="background: #fee2e2"],
+:root.dark [style*="background: rgb(254, 226, 226)"],
+:root.dark [style*="background-color: rgb(254, 226, 226)"],
+:root.dark [style*="background: #fff1f2"],
+:root.dark [style*="background: rgb(255, 241, 242)"],
+:root.dark [style*="background-color: rgb(255, 241, 242)"],
+:root.dark [style*="background: #fff5f5"],
+:root.dark [style*="background: rgb(255, 245, 245)"],
+:root.dark [style*="background-color: rgb(255, 245, 245)"],
+:root.dark [style*="background: #fecaca"],
+:root.dark [style*="background: rgb(254, 202, 202)"],
+:root.dark [style*="background-color: rgb(254, 202, 202)"] { background: rgba(220,38,38,0.16) !important; background-color: rgba(220,38,38,0.16) !important; border-color: rgba(248,113,113,0.3) !important; }
+:root.dark [style*="background: #dbeafe"],
+:root.dark [style*="background: rgb(219, 234, 254)"],
+:root.dark [style*="background-color: rgb(219, 234, 254)"],
+:root.dark [style*="background: #e0f2fe"],
+:root.dark [style*="background: rgb(224, 242, 254)"],
+:root.dark [style*="background-color: rgb(224, 242, 254)"],
+:root.dark [style*="background: #e0e7ff"],
+:root.dark [style*="background: rgb(224, 231, 255)"],
+:root.dark [style*="background-color: rgb(224, 231, 255)"],
+:root.dark [style*="background: #eef2ff"],
+:root.dark [style*="background: rgb(238, 242, 255)"],
+:root.dark [style*="background-color: rgb(238, 242, 255)"] { background: rgba(37,99,235,0.18) !important; background-color: rgba(37,99,235,0.18) !important; border-color: rgba(59,130,246,0.35) !important; }
+:root.dark [style*="background: #fafafa"],
+:root.dark [style*="background: rgb(250, 250, 250)"],
+:root.dark [style*="background-color: rgb(250, 250, 250)"] { background: #0f172a !important; background-color: #0f172a !important; }
+
+/* ── Light inline borders converted to dark borders ── */
+:root.dark [style*="border: 1px solid rgb(226, 232, 240)"],
+:root.dark [style*="border: 1px solid rgb(203, 213, 225)"],
+:root.dark [style*="border: 1px solid rgb(241, 245, 249)"] { border-color: #334155 !important; }
+:root.dark [style*="border-bottom: 1px solid rgb(226, 232, 240)"],
+:root.dark [style*="border-bottom: 1px solid rgb(241, 245, 249)"] { border-bottom-color: #334155 !important; }
+:root.dark [style*="border-top: 1px solid rgb(226, 232, 240)"],
+:root.dark [style*="border-top: 1px solid rgb(241, 245, 249)"] { border-top-color: #334155 !important; }
+
+/* ── Hardcoded dark text on dark bg fix (hex + browser-serialized rgb) ── */
+:root.dark [style*="color: #0f172a"],
+:root.dark [style*="color: rgb(15, 23, 42)"],
+:root.dark [style*="color: #0c1e3d"],
+:root.dark [style*="color: rgb(12, 30, 61)"] { color: #f8fafc !important; }
+:root.dark [style*="color: #1e293b"],
+:root.dark [style*="color: rgb(30, 41, 59)"],
+:root.dark [style*="color: #111827"],
+:root.dark [style*="color: rgb(17, 24, 39)"],
+:root.dark [style*="color: #1f2937"],
+:root.dark [style*="color: rgb(31, 41, 55)"] { color: #f1f5f9 !important; }
+:root.dark [style*="color: #334155"],
+:root.dark [style*="color: rgb(51, 65, 85)"],
+:root.dark [style*="color: #374151"],
+:root.dark [style*="color: rgb(55, 65, 81)"] { color: #cbd5e1 !important; }
+:root.dark [style*="color: #475569"],
+:root.dark [style*="color: rgb(71, 85, 105)"],
+:root.dark [style*="color: #4b5563"],
+:root.dark [style*="color: rgb(75, 85, 99)"] { color: #cbd5e1 !important; }
+:root.dark [style*="color: #64748b"],
+:root.dark [style*="color: rgb(100, 116, 139)"],
+:root.dark [style*="color: #6b7280"],
+:root.dark [style*="color: rgb(107, 114, 128)"] { color: #94a3b8 !important; }
+:root.dark [style*="color: #166534"],
+:root.dark [style*="color: rgb(22, 101, 52)"],
+:root.dark [style*="color: #15803d"],
+:root.dark [style*="color: rgb(21, 128, 61)"],
+:root.dark [style*="color: #047857"],
+:root.dark [style*="color: rgb(4, 120, 87)"],
+:root.dark [style*="color: #065f46"],
+:root.dark [style*="color: rgb(6, 95, 70)"],
+:root.dark [style*="color: #0f766e"],
+:root.dark [style*="color: rgb(15, 118, 110)"] { color: #4ade80 !important; }
+:root.dark [style*="color: #991b1b"],
+:root.dark [style*="color: rgb(153, 27, 27)"],
+:root.dark [style*="color: #b91c1c"],
+:root.dark [style*="color: rgb(185, 28, 28)"],
+:root.dark [style*="color: #7f1d1d"],
+:root.dark [style*="color: rgb(127, 29, 29)"],
+:root.dark [style*="color: #be123c"],
+:root.dark [style*="color: rgb(190, 18, 60)"] { color: #f87171 !important; }
+:root.dark [style*="color: #1d4ed8"],
+:root.dark [style*="color: rgb(29, 78, 216)"],
+:root.dark [style*="color: #1e40af"],
+:root.dark [style*="color: rgb(30, 64, 175)"],
+:root.dark [style*="color: #1e3a8a"],
+:root.dark [style*="color: rgb(30, 58, 138)"],
+:root.dark [style*="color: #0369a1"],
+:root.dark [style*="color: rgb(3, 105, 161)"],
+:root.dark [style*="color: #075985"],
+:root.dark [style*="color: rgb(7, 89, 133)"],
+:root.dark [style*="color: #155e75"],
+:root.dark [style*="color: rgb(21, 94, 117)"],
+:root.dark [style*="color: #3730a3"],
+:root.dark [style*="color: rgb(55, 48, 163)"],
+:root.dark [style*="color: #4338ca"],
+:root.dark [style*="color: rgb(67, 56, 202)"] { color: #60a5fa !important; }
+:root.dark [style*="color: #b45309"],
+:root.dark [style*="color: rgb(180, 83, 9)"],
+:root.dark [style*="color: #92400e"],
+:root.dark [style*="color: rgb(146, 64, 14)"],
+:root.dark [style*="color: #78350f"],
+:root.dark [style*="color: rgb(120, 53, 15)"],
+:root.dark [style*="color: #c2410c"],
+:root.dark [style*="color: rgb(194, 65, 12)"],
+:root.dark [style*="color: #9a3412"],
+:root.dark [style*="color: rgb(154, 52, 18)"] { color: #fbbf24 !important; }
+:root.dark [style*="color: #6b21a8"],
+:root.dark [style*="color: rgb(107, 33, 168)"],
+:root.dark [style*="color: #7e22ce"],
+:root.dark [style*="color: rgb(126, 34, 206)"],
+:root.dark [style*="color: #6d28d9"],
+:root.dark [style*="color: rgb(109, 40, 217)"],
+:root.dark [style*="color: #5b21b6"],
+:root.dark [style*="color: rgb(91, 33, 182)"] { color: #c084fc !important; }
 
 /* ================================================================
    Employee Create Form — Step Badges & Module Tabs (!important)
@@ -4933,6 +5225,22 @@ div.step-section span.step-badge,
   background-color: #f1f5f9 !important;
   border-color: #94a3b8 !important;
   color: #0f172a !important;
+}
+
+:root.dark .module-tabs .module-tab-pill:not(.active):not([data-active-blue="true"]) {
+  background: var(--bg-card-nested) !important;
+  background-color: var(--bg-card-nested) !important;
+  border-color: var(--border) !important;
+  color: var(--text-secondary) !important;
+  -webkit-text-fill-color: var(--text-secondary) !important;
+}
+
+:root.dark .module-tabs .module-tab-pill:not(.active):not([data-active-blue="true"]):hover {
+  background: var(--bg-hover) !important;
+  background-color: var(--bg-hover) !important;
+  border-color: var(--primary) !important;
+  color: #60a5fa !important;
+  -webkit-text-fill-color: #60a5fa !important;
 }
 
 

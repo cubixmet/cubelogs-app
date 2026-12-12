@@ -597,7 +597,7 @@ export default function ConfigureLeavesTab() {
                   type="button" 
                   className="btn" 
                   onClick={clearForm}
-                  style={{ background: '#ffffff', color: '#475569', border: '1px solid #cbd5e1', padding: '10px 20px', fontWeight: '600' }}
+                  style={{ background: 'var(--bg-card)', color: 'var(--text-secondary)', border: '1px solid var(--border)', padding: '10px 20px', fontWeight: '600' }}
                 >
                   Cancel
                 </button>
@@ -666,10 +666,10 @@ export default function ConfigureLeavesTab() {
         /* limit switcher toggle styled segmented controls */
         .limit-period-toggle {
           display: inline-flex;
-          background: #f1f5f9;
+          background: var(--bg-card-nested);
           padding: 3px;
           border-radius: var(--radius-md);
-          border: 1px solid #cbd5e1;
+          border: 1px solid var(--border);
           width: 100%;
           margin-top: 4px;
           gap: 4px;
@@ -678,11 +678,11 @@ export default function ConfigureLeavesTab() {
         .limit-period-toggle .toggle-btn {
           flex: 1;
           padding: 8px 12px;
-          border: 1px solid #e2e8f0;
-          background: #ffffff;
+          border: 1px solid var(--border);
+          background: var(--bg-card);
           font-size: 0.85rem;
           font-weight: 600;
-          color: #475569 !important;
+          color: var(--text-secondary) !important;
           cursor: pointer;
           border-radius: var(--radius-sm);
           transition: all var(--transition-fast);
@@ -690,9 +690,9 @@ export default function ConfigureLeavesTab() {
         }
 
         .limit-period-toggle .toggle-btn:hover:not(.active) {
-          background: #f8fafc;
-          border-color: #94a3b8;
-          color: #1e293b !important;
+          background: var(--bg-hover);
+          border-color: var(--primary-border);
+          color: var(--text-main) !important;
         }
 
         .limit-period-toggle .toggle-btn.active {
@@ -807,8 +807,8 @@ export default function ConfigureLeavesTab() {
 
         .tab-alert.danger {
           background-color: var(--danger-light);
-          border: 1px solid rgba(239, 68, 68, 0.2);
-          color: #b91c1c;
+          border: 1px solid var(--danger-border);
+          color: var(--danger);
         }
 
         .form-actions-row {
@@ -824,7 +824,7 @@ export default function ConfigureLeavesTab() {
         }
 
         .leave-type-item-card {
-          background: white;
+          background: var(--bg-card);
           border: 1px solid var(--border);
           border-radius: var(--radius-md);
           padding: 16px;

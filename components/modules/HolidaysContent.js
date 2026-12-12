@@ -943,14 +943,14 @@ function HolidaysContent() {
         }
 
         .tab-navigation-bar .tab-btn {
-          background: #ffffff;
-          border: 1px solid #cbd5e1;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
           padding: 8px 18px;
           border-radius: var(--radius-md, 8px);
           font-family: var(--font-sans);
           font-size: 0.88rem;
           font-weight: 600;
-          color: #475569 !important;
+          color: var(--text-secondary) !important;
           cursor: pointer;
           position: relative;
           display: inline-flex;
@@ -980,8 +980,8 @@ function HolidaysContent() {
         }
 
         .tab-navigation-bar .tab-btn:not(.active) * {
-          color: #475569 !important;
-          stroke: #475569 !important;
+          color: var(--text-secondary) !important;
+          stroke: var(--text-secondary) !important;
         }
 
         /* Holiday Cards Grid */
@@ -994,7 +994,7 @@ function HolidaysContent() {
         .holiday-modern-card {
           display: flex;
           align-items: stretch;
-          background: #ffffff;
+          background: var(--bg-card);
           border: 1px solid var(--border, #e2e8f0);
           border-radius: var(--radius-md, 10px);
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);

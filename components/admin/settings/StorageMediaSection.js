@@ -109,7 +109,7 @@ export default function StorageMediaSection() {
         style={{
           border: '1px solid var(--border)',
           borderRadius: '12px',
-          backgroundColor: '#ffffff',
+          backgroundColor: 'var(--bg-card)',
           padding: '24px',
           marginTop: '24px',
         }}
@@ -117,15 +117,15 @@ export default function StorageMediaSection() {
         aria-label="Loading storage and media information"
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <div style={{ width: '200px', height: '24px', backgroundColor: '#e2e8f0', borderRadius: '6px' }} />
-          <div style={{ width: '120px', height: '24px', backgroundColor: '#e2e8f0', borderRadius: '12px' }} />
+          <div style={{ width: '200px', height: '24px', backgroundColor: 'var(--bg-card-nested)', borderRadius: '6px' }} />
+          <div style={{ width: '120px', height: '24px', backgroundColor: 'var(--bg-card-nested)', borderRadius: '12px' }} />
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '24px' }}>
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} style={{ height: '88px', backgroundColor: '#f1f5f9', borderRadius: '8px' }} />
+            <div key={i} style={{ height: '88px', backgroundColor: 'var(--bg-card-nested)', borderRadius: '8px' }} />
           ))}
         </div>
-        <div style={{ height: '36px', backgroundColor: '#f1f5f9', borderRadius: '8px' }} />
+        <div style={{ height: '36px', backgroundColor: 'var(--bg-card-nested)', borderRadius: '8px' }} />
       </div>
     );
   }
@@ -136,19 +136,19 @@ export default function StorageMediaSection() {
       <div
         className="panel storage-media-section"
         style={{
-          border: '1px solid #fee2e2',
+          border: '1px solid var(--danger-border)',
           borderRadius: '12px',
-          backgroundColor: '#fff5f5',
+          backgroundColor: 'var(--danger-light)',
           padding: '24px',
           marginTop: '24px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px' }}>
           <div>
-            <h4 style={{ margin: '0 0 6px', color: '#b91c1c', fontSize: '1.05rem', fontWeight: '700' }}>
+            <h4 style={{ margin: '0 0 6px', color: 'var(--danger)', fontSize: '1.05rem', fontWeight: '700' }}>
               Storage & Media Information
             </h4>
-            <p style={{ margin: 0, color: '#7f1d1d', fontSize: '0.9rem' }}>{error}</p>
+            <p style={{ margin: 0, color: 'var(--danger)', fontSize: '0.9rem' }}>{error}</p>
           </div>
           <button
             type="button"

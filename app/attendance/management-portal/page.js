@@ -288,8 +288,8 @@ const LogRow = ({ log, onApprove, approving, approved }) => {
           font-size: 0.7rem;
           font-weight: 600;
           color: var(--text-muted, #64748b);
-          background: #f1f5f9;
-          border: 1px solid #e2e8f0;
+          background: var(--bg-card-nested, #f1f5f9);
+          border: 1px solid var(--border, #e2e8f0);
           border-radius: 4px;
           padding: 0 6px;
           line-height: 1.5;
@@ -305,8 +305,8 @@ const LogRow = ({ log, onApprove, approving, approved }) => {
         .portal-punch-strip {
           display: flex;
           align-items: center;
-          background: #f8fafc;
-          border: 1px solid #edf2f7;
+          background: var(--bg-card-nested, #f8fafc);
+          border: 1px solid var(--border, #edf2f7);
           border-radius: 8px;
           padding: 8px 12px;
           gap: 10px;
@@ -358,7 +358,7 @@ const LogRow = ({ log, onApprove, approving, approved }) => {
         .punch-divider {
           width: 1px;
           height: 24px;
-          background: #e2e8f0;
+          background: var(--border, #e2e8f0);
           flex-shrink: 0;
         }
 
@@ -373,12 +373,12 @@ const LogRow = ({ log, onApprove, approving, approved }) => {
           align-items: center;
           gap: 6px;
           padding: 6px 10px;
-          background: #fffbeb;
-          border: 1px solid #fef3c7;
+          background: var(--warning-light, #fffbeb);
+          border: 1px solid var(--warning, #fef3c7);
           border-radius: 6px;
           font-size: 0.75rem;
           font-weight: 500;
-          color: #92400e;
+          color: var(--warning, #92400e);
           width: 100%;
         }
         .portal-approve-btn,
@@ -521,8 +521,8 @@ const AbsentRow = ({ item, isLeave }) => (
         font-size: 0.7rem;
         font-weight: 600;
         color: var(--text-muted, #64748b);
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
+        background: var(--bg-card-nested, #f1f5f9);
+        border: 1px solid var(--border, #e2e8f0);
         border-radius: 4px;
         padding: 0 6px;
         line-height: 1.5;
@@ -536,8 +536,8 @@ const AbsentRow = ({ item, isLeave }) => (
       .portal-punch-strip {
         display: flex;
         align-items: center;
-        background: #f8fafc;
-        border: 1px solid #edf2f7;
+        background: var(--bg-card-nested, #f8fafc);
+        border: 1px solid var(--border, #edf2f7);
         border-radius: 8px;
         padding: 8px 12px;
       }
@@ -1950,7 +1950,7 @@ export default function HRAttendancePortalPage() {
                       <span style={{ fontSize: '0.86rem', fontWeight: '700', color: 'var(--text-main, #0f172a)' }}>
                         Recent Activity & Audit Trail
                       </span>
-                      <span style={{ fontSize: '0.7rem', background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe', padding: '1px 7px', borderRadius: '10px', fontWeight: '600' }}>
+                      <span style={{ fontSize: '0.7rem', background: 'var(--primary-light, #eff6ff)', color: 'var(--primary, #1d4ed8)', border: '1px solid var(--primary-border, #bfdbfe)', padding: '1px 7px', borderRadius: '10px', fontWeight: '600' }}>
                         Live Log
                       </span>
                     </div>
@@ -2129,7 +2129,7 @@ export default function HRAttendancePortalPage() {
                       fontWeight: '600',
                       padding: '9px 18px',
                       whiteSpace: 'nowrap',
-                      background: '#ffffff',
+                      background: 'var(--bg-card)',
                       border: '1px solid var(--border, #cbd5e1)',
                       color: 'var(--text-main, #0f172a)'
                     }}
@@ -2146,7 +2146,7 @@ export default function HRAttendancePortalPage() {
                 justifyContent: 'space-between',
                 gap: '12px',
                 flexWrap: 'wrap',
-                background: '#ffffff',
+                background: 'var(--bg-card)',
                 padding: '12px 18px',
                 borderRadius: 'var(--radius-md, 10px)',
                 border: '1px solid var(--border, #e2e8f0)',
@@ -2563,8 +2563,8 @@ export default function HRAttendancePortalPage() {
                       <span style={{
                         display: 'inline-flex', alignItems: 'center', gap: 6,
                         padding: '4px 12px', borderRadius: '20px',
-                        background: '#dcfce7', border: '1px solid #86efac',
-                        fontSize: '0.78rem', fontWeight: '700', color: '#166534'
+                        background: 'var(--success-light, #dcfce7)', border: '1px solid var(--success, #86efac)',
+                        fontSize: '0.78rem', fontWeight: '700', color: 'var(--success, #166534)'
                       }}>
                         <ShieldIcon size={13} /> Finalized & Locked &bull; Rev {currentPeriod?.current_revision}
                       </span>
@@ -2572,10 +2572,10 @@ export default function HRAttendancePortalPage() {
                       <span style={{
                         display: 'inline-flex', alignItems: 'center', gap: 6,
                         padding: '4px 12px', borderRadius: '20px',
-                        background: currentPeriod?.current_revision > 0 ? '#fef3c7' : '#f1f5f9',
-                        border: `1px solid ${currentPeriod?.current_revision > 0 ? '#fde68a' : '#cbd5e1'}`,
+                        background: currentPeriod?.current_revision > 0 ? 'var(--warning-light, #fef3c7)' : 'var(--bg-card-nested, #f1f5f9)',
+                        border: `1px solid ${currentPeriod?.current_revision > 0 ? 'var(--warning, #fde68a)' : 'var(--border, #cbd5e1)'}`,
                         fontSize: '0.78rem', fontWeight: '700',
-                        color: currentPeriod?.current_revision > 0 ? '#b45309' : '#475569'
+                        color: currentPeriod?.current_revision > 0 ? 'var(--warning, #b45309)' : 'var(--text-secondary, #475569)'
                       }}>
                         <ClockIcon size={13} /> Draft Mode {currentPeriod?.current_revision > 0 ? `(Reopened - Last Rev ${currentPeriod.current_revision})` : ''}
                       </span>
@@ -2618,7 +2618,7 @@ export default function HRAttendancePortalPage() {
               )}
 
               {periodSuccess && (
-                <div className="alert-box alert-box-success" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 16px', borderRadius: 'var(--radius-md, 10px)', marginBottom: '16px', background: '#dcfce7', color: '#166534', border: '1px solid #86efac' }}>
+                <div className="alert-box alert-box-success" style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 16px', borderRadius: 'var(--radius-md, 10px)', marginBottom: '16px', background: 'var(--success-light, #dcfce7)', color: 'var(--success, #166534)', border: '1px solid var(--success, #86efac)' }}>
                   <CheckIcon size={18} /> <span>{periodSuccess}</span>
                 </div>
               )}
@@ -2638,18 +2638,18 @@ export default function HRAttendancePortalPage() {
                       </div>
                     </div>
 
-                    <div style={{ padding: '14px 16px', borderRadius: 'var(--radius-md, 10px)', background: '#f0fdf4', border: '1px solid #bbf7d0' }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: '#166534', textTransform: 'uppercase' }}>Payroll Ready</div>
-                      <div style={{ fontSize: '1.4rem', fontWeight: '800', color: '#166534', marginTop: '4px' }}>
+                    <div style={{ padding: '14px 16px', borderRadius: 'var(--radius-md, 10px)', background: 'var(--success-light, #f0fdf4)', border: '1px solid var(--success, #bbf7d0)' }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--success, #166534)', textTransform: 'uppercase' }}>Payroll Ready</div>
+                      <div style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--success, #166534)', marginTop: '4px' }}>
                         {periodValidation?.payroll_ready_count ?? 0}
                       </div>
                     </div>
 
-                    <div style={{ padding: '14px 16px', borderRadius: 'var(--radius-md, 10px)', background: (periodValidation?.needs_review_count ?? 0) > 0 ? '#fef2f2' : 'var(--bg-app, #f8fafc)', border: `1px solid ${(periodValidation?.needs_review_count ?? 0) > 0 ? '#fecaca' : 'var(--border, #e2e8f0)'}` }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: (periodValidation?.needs_review_count ?? 0) > 0 ? '#991b1b' : 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>
+                    <div style={{ padding: '14px 16px', borderRadius: 'var(--radius-md, 10px)', background: (periodValidation?.needs_review_count ?? 0) > 0 ? 'var(--danger-light, #fef2f2)' : 'var(--bg-app, #f8fafc)', border: `1px solid ${(periodValidation?.needs_review_count ?? 0) > 0 ? 'var(--danger-border, #fecaca)' : 'var(--border, #e2e8f0)'}` }}>
+                      <div style={{ fontSize: '0.75rem', fontWeight: '700', color: (periodValidation?.needs_review_count ?? 0) > 0 ? 'var(--danger, #991b1b)' : 'var(--text-muted, #64748b)', textTransform: 'uppercase' }}>
                         Unresolved Blockers
                       </div>
-                      <div style={{ fontSize: '1.4rem', fontWeight: '800', color: (periodValidation?.needs_review_count ?? 0) > 0 ? '#991b1b' : 'var(--text-main, #0f172a)', marginTop: '4px' }}>
+                      <div style={{ fontSize: '1.4rem', fontWeight: '800', color: (periodValidation?.needs_review_count ?? 0) > 0 ? 'var(--danger, #991b1b)' : 'var(--text-main, #0f172a)', marginTop: '4px' }}>
                         {periodValidation?.needs_review_count ?? 0}
                       </div>
                     </div>
@@ -2669,8 +2669,8 @@ export default function HRAttendancePortalPage() {
                       style={{
                         padding: '20px 24px',
                         borderRadius: 'var(--radius-md, 10px)',
-                        background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-                        border: '1px solid #86efac',
+                        background: 'var(--success-light, #f0fdf4)',
+                        border: '1px solid var(--success, #86efac)',
                         marginBottom: '20px',
                         display: 'flex',
                         justifyContent: 'space-between',
@@ -2681,15 +2681,15 @@ export default function HRAttendancePortalPage() {
                     >
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <CheckIcon size={18} style={{ color: '#16a34a' }} />
-                          <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '800', color: '#166534' }}>
+                          <CheckIcon size={18} style={{ color: 'var(--success, #16a34a)' }} />
+                          <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: '800', color: 'var(--success, #166534)' }}>
                             Attendance Finalized Successfully
                           </h4>
                         </div>
-                        <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: '#15803d' }}>
+                        <p style={{ margin: '4px 0 0', fontSize: '0.88rem', color: 'var(--success, #15803d)' }}>
                           <strong>{MONTH_NAMES[periodMonth - 1]} {periodYear}</strong> attendance is locked and ready for payroll.
                         </p>
-                        <div style={{ display: 'flex', gap: '16px', marginTop: '8px', fontSize: '0.8rem', color: '#166534', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', gap: '16px', marginTop: '8px', fontSize: '0.8rem', color: 'var(--text-secondary, #166534)', flexWrap: 'wrap' }}>
                           <span>Employees: <strong>{periodValidation?.total_employees ?? 0}</strong></span>
                           <span>&bull;</span>
                           <span>Payroll Ready: <strong>{periodValidation?.payroll_ready_count ?? 0}</strong></span>
@@ -2724,7 +2724,7 @@ export default function HRAttendancePortalPage() {
                   )}
 
                   {isFinalized && (
-                    <div style={{ padding: '14px 18px', borderRadius: 'var(--radius-md, 10px)', background: '#f8fafc', border: '1px solid #e2e8f0', marginBottom: '20px', fontSize: '0.84rem', color: '#334155' }}>
+                    <div style={{ padding: '14px 18px', borderRadius: 'var(--radius-md, 10px)', background: 'var(--bg-card-nested, #f8fafc)', border: '1px solid var(--border, #e2e8f0)', marginBottom: '20px', fontSize: '0.84rem', color: 'var(--text-secondary, #334155)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <ShieldIcon size={16} /> <span><strong>Locked:</strong> Attendance source records for {MONTH_NAMES[periodMonth - 1]} {periodYear} cannot be modified.</span>
                         {currentPeriod?.finalized_at && (
@@ -2736,13 +2736,13 @@ export default function HRAttendancePortalPage() {
 
                   {/* Reopen Audit Banner (if in Draft after reopen) */}
                   {!isFinalized && currentPeriod?.current_revision > 0 && currentPeriod?.reopen_reason && (
-                    <div style={{ padding: '14px 18px', borderRadius: 'var(--radius-md, 10px)', background: '#fffbeb', border: '1px solid #fde68a', marginBottom: '20px', fontSize: '0.84rem', color: '#92400e' }}>
+                    <div style={{ padding: '14px 18px', borderRadius: 'var(--radius-md, 10px)', background: 'var(--warning-light, #fffbeb)', border: '1px solid var(--warning, #fde68a)', marginBottom: '20px', fontSize: '0.84rem', color: 'var(--warning, #92400e)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <WarningIcon size={16} /> <strong>Reopened Period:</strong> Records are unlocked for corrections.
                       </div>
                       <div style={{ marginTop: '4px' }}>Reason for reopen: <em>"{currentPeriod.reopen_reason}"</em></div>
                       {currentPeriod?.reopened_at && (
-                        <div style={{ marginTop: '2px', fontSize: '0.78rem', color: '#b45309' }}>
+                        <div style={{ marginTop: '2px', fontSize: '0.78rem', color: 'var(--warning, #b45309)' }}>
                           Reopened on {new Date(currentPeriod.reopened_at).toLocaleString()} by {currentPeriod.reopened_by_name || 'Admin'}
                         </div>
                       )}
@@ -2751,17 +2751,17 @@ export default function HRAttendancePortalPage() {
 
                   {/* Blocking Issues Itemized List */}
                   {!isFinalized && periodValidation?.issues?.length > 0 && (
-                    <div style={{ marginBottom: '20px', padding: '16px 18px', borderRadius: 'var(--radius-md, 10px)', background: '#fef2f2', border: '1px solid #fecaca' }}>
-                      <h4 style={{ fontSize: '0.9rem', fontWeight: '800', color: '#991b1b', margin: '0 0 10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ marginBottom: '20px', padding: '16px 18px', borderRadius: 'var(--radius-md, 10px)', background: 'var(--danger-light, #fef2f2)', border: '1px solid var(--danger-border, #fecaca)' }}>
+                      <h4 style={{ fontSize: '0.9rem', fontWeight: '800', color: 'var(--danger, #991b1b)', margin: '0 0 10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <WarningIcon size={18} /> Finalization Blocked — {periodValidation.issues.length} Issues Must Be Resolved First:
                       </h4>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '200px', overflowY: 'auto' }}>
                         {periodValidation.issues.map((iss, idx) => (
-                          <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: '#7f1d1d' }}>
+                          <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.82rem', color: 'var(--text-secondary, #7f1d1d)' }}>
                             <span>&bull;</span>
-                            <strong style={{ color: '#991b1b' }}>{iss.employee_name}:</strong>
+                            <strong style={{ color: 'var(--danger, #991b1b)' }}>{iss.employee_name}:</strong>
                             <span>{iss.reason}</span>
-                            <span style={{ color: '#b91c1c', opacity: 0.8 }}>({iss.date})</span>
+                            <span style={{ color: 'var(--danger, #b91c1c)', opacity: 0.85 }}>({iss.date})</span>
                           </div>
                         ))}
                       </div>
@@ -2896,8 +2896,8 @@ export default function HRAttendancePortalPage() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
-                      background: '#ffffff',
-                      border: '1px solid #cbd5e1',
+                      background: 'var(--bg-card)',
+                      border: '1px solid var(--border, #cbd5e1)',
                       borderRadius: 'var(--radius-sm, 6px)',
                       color: 'var(--text-main, #0f172a)',
                       cursor: filteredSnapshots.length === 0 ? 'not-allowed' : 'pointer'
@@ -3177,7 +3177,7 @@ export default function HRAttendancePortalPage() {
                   </div>
 
                   <form onSubmit={handleReopenPeriod}>
-                    <div style={{ padding: '10px 14px', backgroundColor: '#fffbeb', border: '1px solid #fde68a', borderRadius: 'var(--radius-sm, 6px)', color: '#92400e', fontSize: '0.82rem', marginBottom: '14px', lineHeight: 1.4 }}>
+                    <div style={{ padding: '10px 14px', backgroundColor: 'var(--warning-light, #fffbeb)', border: '1px solid var(--warning, #fde68a)', borderRadius: 'var(--radius-sm, 6px)', color: 'var(--warning, #92400e)', fontSize: '0.82rem', marginBottom: '14px', lineHeight: 1.4 }}>
                       <strong>Warning:</strong> Reopening attendance may make an existing payroll calculation outdated. If Payroll for this month is Finalized, please reopen Payroll first.
                     </div>
 
@@ -3296,7 +3296,7 @@ export default function HRAttendancePortalPage() {
                                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted, #64748b)' }}>{snap.designation || 'Staff'}</div>
                               </td>
                               <td style={{ padding: '10px 12px', textAlign: 'center' }}>
-                                <span className="badge" style={{ background: snap.is_current ? '#dcfce7' : '#f1f5f9', color: snap.is_current ? '#166534' : '#64748b' }}>
+                                <span className="badge" style={{ background: snap.is_current ? 'var(--success-light, #dcfce7)' : 'var(--bg-card-nested, #f1f5f9)', color: snap.is_current ? 'var(--success, #166534)' : 'var(--text-muted, #64748b)' }}>
                                   v{snap.revision}
                                 </span>
                               </td>

@@ -615,8 +615,8 @@ export default function PayslipModal({
         }
 
         .net-payable-card {
-          background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-          border: 1.5px solid #86efac;
+          background: var(--success-light, #f0fdf4);
+          border: 1.5px solid var(--success, #86efac);
           border-radius: 10px;
           padding: 16px 20px;
           display: flex;
@@ -629,14 +629,14 @@ export default function PayslipModal({
           font-size: 0.8rem;
           font-weight: 800;
           letter-spacing: 0.05em;
-          color: #166534;
+          color: var(--success, #166534);
           display: block;
         }
 
         .net-card-note {
           margin: 2px 0 0 0;
           font-size: 0.75rem;
-          color: #15803d;
+          color: var(--success, #15803d);
         }
 
         .net-amount-display {

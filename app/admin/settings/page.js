@@ -2310,7 +2310,7 @@ function SettingsHubContent() {
           width: 180px;
           height: 100px;
           border-radius: var(--radius-md, 8px);
-          background: linear-gradient(135deg, var(--primary-light) 0%, #dbeafe 100%);
+          background: var(--primary-light);
           border: 2px dashed var(--primary-border);
           display: flex;
           align-items: center;

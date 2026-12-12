@@ -11,8 +11,8 @@ export function LoadingSpinner({ message = 'Loading...', size = 'md' }) {
 
   return (
     <div className="flex flex-col items-center justify-center p-8 w-full min-h-[200px]">
-      <div className={`animate-spin rounded-full border-t-blue-600 border-gray-200 ${sizeClasses[size] || sizeClasses.md}`}></div>
-      {message && <p className="mt-3 text-sm text-gray-500 font-medium">{message}</p>}
+      <div className={`animate-spin rounded-full border-t-blue-600 border-gray-200 dark:border-slate-700 ${sizeClasses[size] || sizeClasses.md}`}></div>
+      {message && <p className="mt-3 text-sm text-gray-500 dark:text-slate-400 font-medium">{message}</p>}
     </div>
   );
 }

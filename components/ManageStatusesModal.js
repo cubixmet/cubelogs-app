@@ -131,20 +131,20 @@ export default function ManageStatusesModal({ isOpen, onClose, onStatusesUpdated
 
   return (
     <div className="modal-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal-content modal-wide" style={{ maxWidth: '680px', width: '95%', margin: '16px auto', padding: '24px 20px' }}>
+      <div className="modal-content modal-wide custom-modal-card" style={{ maxWidth: '680px', width: '95%', margin: '16px auto', padding: '24px 20px', background: 'var(--bg-card)', color: 'var(--text-main)', border: '1px solid var(--border)' }}>
         <div className="modal-header">
-          <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700 }}>Manage Project & Task Statuses</h3>
-          <button className="modal-close" onClick={onClose} style={{ border: 'none', background: 'transparent', fontSize: '1.2rem', cursor: 'pointer' }}>✕</button>
+          <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-main)' }}>Manage Project & Task Statuses</h3>
+          <button className="modal-close" onClick={onClose} style={{ border: 'none', background: 'transparent', color: 'var(--text-light)', fontSize: '1.2rem', cursor: 'pointer' }}>✕</button>
         </div>
-        <p className="modal-subtitle" style={{ fontSize: '0.85rem', color: '#64748b', margin: '6px 0 16px', lineHeight: 1.4 }}>
+        <p className="modal-subtitle" style={{ fontSize: '0.85rem', color: 'var(--text-light)', margin: '6px 0 16px', lineHeight: 1.4 }}>
           Define reusable status labels for projects, sections, and tasks. System statuses (🔒) cannot be renamed or deleted.
         </p>
 
         {/* Existing Statuses List */}
         <div className="status-list" style={{ maxHeight: '280px', overflowY: 'auto', marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          {loading && <div style={{ padding: '16px', textAlign: 'center', color: '#64748b' }}>Loading statuses...</div>}
+          {loading && <div style={{ padding: '16px', textAlign: 'center', color: 'var(--text-light)' }}>Loading statuses...</div>}
           {!loading && statuses.map(s => {
-            const catStyle = CATEGORY_STYLES[s.category] || { bg: '#f1f5f9', color: '#475569' };
+            const catStyle = CATEGORY_STYLES[s.category] || { bg: 'var(--bg-card-nested)', color: 'var(--text-secondary)' };
             const isEditingThis = editingId === s.id;
             const pct = s.progress_percentage ?? (s.category === 'completed' ? 100 : s.category === 'active' ? 50 : 0);
             return (
@@ -157,8 +157,8 @@ export default function ManageStatusesModal({ isOpen, onClose, onStatusesUpdated
                   justifyContent: 'space-between',
                   padding: '10px 14px',
                   borderRadius: '8px',
-                  border: isEditingThis ? '1.5px solid #2563eb' : '1px solid #e2e8f0',
-                  background: isEditingThis ? '#eff6ff' : '#ffffff',
+                  border: isEditingThis ? '1.5px solid #2563eb' : '1px solid var(--border)',
+                  background: isEditingThis ? 'var(--primary-light)' : 'var(--bg-card-nested)',
                   fontSize: '0.875rem',
                   gap: '10px',
                   flexWrap: 'wrap'
@@ -166,14 +166,14 @@ export default function ManageStatusesModal({ isOpen, onClose, onStatusesUpdated
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', flex: 1, minWidth: 0 }}>
                   <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: catStyle.color, flexShrink: 0 }} />
-                  <span style={{ fontWeight: 600, color: '#0f172a' }}>{s.name}</span>
-                  <span style={{ fontSize: '0.75rem', background: '#f1f5f9', color: '#475569', padding: '2px 8px', borderRadius: '4px', fontFamily: 'monospace' }}>
+                  <span style={{ fontWeight: 600, color: 'var(--text-main)' }}>{s.name}</span>
+                  <span style={{ fontSize: '0.75rem', background: 'var(--bg-card)', color: 'var(--text-secondary)', border: '1px solid var(--border)', padding: '2px 8px', borderRadius: '4px', fontFamily: 'monospace' }}>
                     {s.code}
                   </span>
-                  <span style={{ fontSize: '0.75rem', textTransform: 'capitalize', background: '#e2e8f0', color: '#334155', padding: '2px 8px', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '0.75rem', textTransform: 'capitalize', background: 'var(--bg-active)', color: 'var(--text-main)', padding: '2px 8px', borderRadius: '4px' }}>
                     Scope: {s.scope}
                   </span>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, background: '#e0f2fe', color: '#0369a1', padding: '2px 8px', borderRadius: '4px' }}>
+                  <span style={{ fontSize: '0.75rem', fontWeight: 700, background: 'var(--secondary-light)', color: 'var(--info)', padding: '2px 8px', borderRadius: '4px' }}>
                     {pct}%
                   </span>
                 </div>
@@ -189,7 +189,7 @@ export default function ManageStatusesModal({ isOpen, onClose, onStatusesUpdated
                         type="button"
                         className="btn btn-sm btn-secondary"
                         onClick={() => handleEditClick(s)}
-                        style={{ padding: '4px 10px', fontSize: '0.78rem', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
+                        style={{ padding: '4px 10px', fontSize: '0.78rem', borderRadius: '6px', border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text-main)', cursor: 'pointer' }}
                       >
                         ✏ Edit
                       </button>
@@ -197,7 +197,7 @@ export default function ManageStatusesModal({ isOpen, onClose, onStatusesUpdated
                         type="button"
                         className="btn btn-sm btn-danger-ghost"
                         onClick={() => setDeleteId(s.id)}
-                        style={{ padding: '4px 10px', fontSize: '0.78rem', color: '#ef4444', borderRadius: '6px', border: '1px solid #fecaca', background: '#fef2f2', cursor: 'pointer' }}
+                        style={{ padding: '4px 10px', fontSize: '0.78rem', color: 'var(--danger)', borderRadius: '6px', border: '1px solid var(--danger-border)', background: 'var(--danger-light)', cursor: 'pointer' }}
                       >
                         🗑
                       </button>
@@ -208,18 +208,18 @@ export default function ManageStatusesModal({ isOpen, onClose, onStatusesUpdated
             );
           })}
           {!loading && statuses.length === 0 && (
-            <p style={{ textAlign: 'center', color: '#64748b', fontSize: '0.85rem' }}>No status options defined yet.</p>
+            <p style={{ textAlign: 'center', color: 'var(--text-light)', fontSize: '0.85rem' }}>No status options defined yet.</p>
           )}
         </div>
 
         {/* Add / Edit Form */}
         {errorMsg && (
-          <div style={{ padding: '10px 14px', background: '#fef2f2', color: '#b91c1c', borderRadius: '6px', fontSize: '0.85rem', marginBottom: '16px' }}>
+          <div style={{ padding: '10px 14px', background: 'var(--danger-light)', color: 'var(--danger)', border: '1px solid var(--danger-border)', borderRadius: '6px', fontSize: '0.85rem', marginBottom: '16px' }}>
             {errorMsg}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={{ borderTop: '1px solid #e2e8f0', paddingTop: '16px' }}>
+        <form onSubmit={handleSubmit} style={{ borderTop: '1px solid var(--border)', paddingTop: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
             <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 600 }}>
               {editingId ? 'Edit Status Option' : 'Add Custom Status Option'}

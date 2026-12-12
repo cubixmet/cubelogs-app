@@ -1699,6 +1699,61 @@ export default function SalaryCompensationTab({ employeeId, employeeName, canMan
             padding: 5px 8px !important;
           }
         }
+
+        :root.dark .salary-modal-container {
+          background-color: var(--bg-card) !important;
+          border-color: var(--border) !important;
+          color: var(--text-main) !important;
+        }
+        :root.dark .salary-modal-header,
+        :root.dark .salary-modal-footer {
+          background-color: var(--bg-card-nested) !important;
+          border-color: var(--border) !important;
+        }
+        :root.dark .salary-modal-title,
+        :root.dark .preview-value,
+        :root.dark .salary-daily-rate-input {
+          color: var(--text-main) !important;
+        }
+        :root.dark .salary-modal-subtitle,
+        :root.dark .salary-field-label,
+        :root.dark .salary-preview-title,
+        :root.dark .preview-label {
+          color: var(--text-secondary) !important;
+        }
+        :root.dark .salary-modal-close-btn {
+          background: var(--bg-active) !important;
+          color: var(--text-secondary) !important;
+        }
+        :root.dark .salary-modal-close-btn:hover {
+          background: var(--border) !important;
+          color: var(--text-main) !important;
+        }
+        :root.dark .salary-components-empty,
+        :root.dark .salary-preview-card.monthly,
+        :root.dark .salary-preview-item {
+          background-color: var(--bg-card-nested) !important;
+          border-color: var(--border) !important;
+          color: var(--text-secondary) !important;
+        }
+        :root.dark .salary-daily-rate-card,
+        :root.dark .salary-preview-card.daily {
+          background-color: var(--primary-light) !important;
+          border-color: var(--primary-border) !important;
+        }
+        :root.dark .salary-preview-item.net-highlight {
+          background: var(--success-light) !important;
+          border-color: rgba(52, 211, 153, 0.35) !important;
+        }
+        :root.dark .salary-modal-alert {
+          background-color: var(--danger-light) !important;
+          border-color: var(--danger-border) !important;
+          color: var(--danger) !important;
+        }
+        :root.dark .salary-component-row {
+          background: var(--bg-card-nested) !important;
+          border-color: var(--border) !important;
+        }
       `}</style>
     </div>
   );

@@ -70,7 +70,7 @@ function ModulePageContent({ moduleSlug, permissionsRegistry }) {
             align-items: center;
             justify-content: center;
             padding: 64px 20px;
-            background: white;
+            background: var(--bg-card);
             border-radius: var(--radius-lg);
             border: 1px dashed var(--border);
             text-align: center;

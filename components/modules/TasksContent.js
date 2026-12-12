@@ -726,7 +726,7 @@ function TasksContent() {
         }
 
         .task-card-item {
-          background-color: white;
+          background-color: var(--bg-card);
           border: 1px solid var(--border);
           border-left: 5px solid var(--border);
           border-radius: var(--radius-md);
@@ -824,7 +824,7 @@ function TasksContent() {
         }
 
         .task-admin-card-row {
-          background-color: white;
+          background-color: var(--bg-card);
           border: 1px solid var(--border);
           border-radius: var(--radius-md);
           padding: 16px;

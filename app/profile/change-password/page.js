@@ -236,7 +236,7 @@ export default function ChangePasswordPage() {
 
         .form-panel-card {
           padding: 36px 32px !important;
-          background: rgba(255, 255, 255, 0.95);
+          background: var(--surface-glass);
           backdrop-filter: blur(10px);
           border: 1px solid var(--border);
           border-radius: var(--radius-lg);

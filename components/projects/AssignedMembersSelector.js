@@ -116,11 +116,11 @@ export default function AssignedMembersSelector({
   const endRange = Math.min(page * pageSize, totalCount);
 
   return (
-    <div style={{ border: '1px solid #cbd5e1', borderRadius: 8, background: '#ffffff', overflow: 'hidden' }}>
+    <div style={{ border: '1px solid var(--border)', borderRadius: 8, background: 'var(--bg-card)', overflow: 'hidden' }}>
       {/* Header & Search */}
-      <div style={{ padding: '12px 14px', background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+      <div style={{ padding: '12px 14px', background: 'var(--bg-card-nested)', borderBottom: '1px solid var(--border)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>Assigned Members</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)' }}>Assigned Members</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <span style={{ fontSize: 12, fontWeight: 600, color: '#2563eb' }}>
               {selectedIds.length} selected
@@ -150,8 +150,8 @@ export default function AssignedMembersSelector({
           display: 'flex',
           alignItems: 'center',
           gap: 8,
-          background: '#ffffff',
-          border: '1px solid #cbd5e1',
+          background: 'var(--bg-input)',
+          border: '1px solid var(--border)',
           borderRadius: 6,
           padding: '6px 10px'
         }}>

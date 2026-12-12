@@ -224,10 +224,10 @@ function SearchableEmployeeSelect({
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       cursor: 'pointer',
-                      background: isSelected ? '#eff6ff' : 'transparent',
+                      background: isSelected ? 'var(--primary-light)' : 'transparent',
                       transition: 'background 0.15s ease'
                     }}
-                    onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.background = '#f8fafc'; }}
+                    onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.background = 'var(--bg-hover)'; }}
                     onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.background = 'transparent'; }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

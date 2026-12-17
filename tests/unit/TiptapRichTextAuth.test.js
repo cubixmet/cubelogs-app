@@ -135,7 +135,7 @@ describe('Tiptap Rich-Text JWT Media Auth Tests', () => {
     });
 
     test('9: failed blob fetch logs error safely without exposing tokens and does not crash', async () => {
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const consoleSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
       apiFetch.mockRejectedValueOnce(new Error('401 Unauthorized'));
 
       const html = '<p><img src="/api/v1/attachments/99/download/" data-attachment-id="99" alt="fallback"></p>';
@@ -145,7 +145,8 @@ describe('Tiptap Rich-Text JWT Media Auth Tests', () => {
         expect(apiFetch).toHaveBeenCalledTimes(1);
       });
 
-      expect(consoleSpy).toHaveBeenCalled();
+      await waitFor(() => expect(consoleSpy).toHaveBeenCalledTimes(1));
+      expect(consoleSpy.mock.calls[0].join(' ')).not.toMatch(/Bearer|token/i);
       consoleSpy.mockRestore();
     });
   });

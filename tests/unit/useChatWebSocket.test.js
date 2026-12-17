@@ -4,8 +4,9 @@ import { useChatWebSocket } from '../../lib/hooks/useChatWebSocket';
 class MockWebSocket {
   static instances = [];
 
-  constructor(url) {
+  constructor(url, protocols) {
     this.url = url;
+    this.protocols = protocols;
     this.readyState = 0; // CONNECTING
     MockWebSocket.instances.push(this);
 
@@ -33,6 +34,15 @@ describe('useChatWebSocket hook', () => {
 
   afterEach(() => {
     jest.useRealTimers();
+  });
+
+  test('signs in with the access token without putting it in the URL', () => {
+    localStorage.setItem('cubelogs_access_token', 'abc.def.ghi');
+    renderHook(() => useChatWebSocket({ roomType: 'story', roomId: '150' }));
+    const [socket] = MockWebSocket.instances;
+    expect(socket.protocols).toEqual(['cubelogs.jwt', 'abc.def.ghi']);
+    expect(socket.url).not.toContain('abc.def.ghi');
+    localStorage.removeItem('cubelogs_access_token');
   });
 
   test('does not reconnect when server closes with code 4003', () => {

@@ -54,6 +54,10 @@ const LiveSystemClock = React.memo(function LiveSystemClock() {
 // Module-level client-side cache to provide instant rendering without navigation flickering
 let _dashboardMemoryCache = null;
 
+function setDashboardMemoryCache(value) {
+  _dashboardMemoryCache = value;
+}
+
 function getInitialDashboardData(userId) {
   if (typeof process !== 'undefined' && process.env.NODE_ENV === 'test') {
     return null;
@@ -293,7 +297,7 @@ export default function Dashboard() {
       try {
         if (currentUser?.id) {
           sessionStorage.removeItem(`cubelogs_dashboard_cache_${currentUser.id}`);
-          _dashboardMemoryCache = null;
+          setDashboardMemoryCache(null);
         }
       } catch (e) {}
       // Perform background sync without blocking modal dismissal
@@ -307,7 +311,7 @@ export default function Dashboard() {
         try {
           if (currentUser?.id) {
             sessionStorage.removeItem(`cubelogs_dashboard_cache_${currentUser.id}`);
-            _dashboardMemoryCache = null;
+            setDashboardMemoryCache(null);
           }
         } catch (e) {}
         Promise.all([
@@ -588,7 +592,7 @@ export default function Dashboard() {
           officeLocations: _dashboardMemoryCache?.officeLocations || [],
           officeLocationsLoaded: _dashboardMemoryCache?.officeLocationsLoaded || false
         };
-        _dashboardMemoryCache = newCache;
+        setDashboardMemoryCache(newCache);
         try {
           sessionStorage.setItem(`cubelogs_dashboard_cache_${uid}`, JSON.stringify(newCache));
         } catch (e) {}
